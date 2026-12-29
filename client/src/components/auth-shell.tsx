@@ -2,28 +2,63 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Logo } from '@/components/Logo';
+import { cn } from '@/lib/utils';
 
-/** Bars of an abstract plan: [column start, column span, status color]. */
+/** Bars of an abstract plan: [column start, column span, color]. */
 const BARS: [number, number, string][] = [
-  [1, 4, '--status-done'],
-  [3, 5, '--status-done'],
-  [4, 3, '--status-review'],
-  [6, 5, '--status-progress'],
-  [7, 3, '--status-onhold'],
-  [8, 5, '--status-progress'],
-  [10, 3, '--status-todo'],
+  [1, 4, '#ffffff'],
+  [3, 5, '#99f6e4'],
+  [4, 3, '#fcd34d'],
+  [6, 5, '#ffffff'],
+  [7, 3, '#fda4af'],
+  [8, 5, '#99f6e4'],
+  [10, 3, '#ffffff'],
 ];
+
+function Bars({ framed }: { framed?: boolean }) {
+  return (
+    <div className="space-y-3">
+      {BARS.map(([start, span, color], i) => (
+        <div
+          key={i}
+          className={cn('grid grid-cols-12 rounded-lg p-2.5', framed && 'auth-row bg-white/10')}
+          style={framed ? { animationDelay: `${i * 60}ms` } : undefined}
+        >
+          <div
+            className={cn('h-4 rounded', framed && 'opacity-25')}
+            style={{ gridColumn: `${start} / span ${span}`, backgroundColor: color }}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** A plan on which the "today" line moves forward and fills in the work it passes. Plays once. */
+function PlanAnimation() {
+  return (
+    <div aria-hidden className="relative">
+      <Bars framed />
+      <div className="auth-progress absolute inset-0">
+        <Bars />
+      </div>
+      <div className="auth-today absolute -inset-y-4 w-0.5 rounded-full bg-white">
+        <span className="absolute -top-1 left-1/2 size-2.5 -translate-x-1/2 rounded-full bg-white" />
+      </div>
+    </div>
+  );
+}
 
 /** Two-column frame shared by sign in and sign up. */
 export function AuthShell({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
   const { t } = useTranslation();
 
   return (
-    <div className="grid min-h-svh lg:grid-cols-2">
+    <div className="auth-theme bg-background grid min-h-svh lg:grid-cols-2">
       <main className="flex flex-col p-6 md:p-10">
         <Logo size={28} />
         <div className="flex flex-1 items-center justify-center py-10">
-          <div className="w-full max-w-sm">
+          <div className="auth-form w-full max-w-sm">
             <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
             <p className="text-muted-foreground mt-1.5 mb-7 text-sm">{subtitle}</p>
             {children}
@@ -31,19 +66,9 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
         </div>
       </main>
 
-      <aside className="bg-muted/60 hidden flex-col justify-center gap-10 border-l p-14 lg:flex">
-        <div aria-hidden className="relative grid grid-cols-12 gap-y-3">
-          {BARS.map(([start, span, color], i) => (
-            <div key={i} className="bg-background col-span-12 grid grid-cols-12 rounded-lg border p-2 shadow-xs">
-              <div
-                className="h-4 rounded"
-                style={{ gridColumn: `${start} / span ${span}`, backgroundColor: `var(${color})`, opacity: 0.85 }}
-              />
-            </div>
-          ))}
-          <div className="bg-brand absolute -inset-y-3 left-[58%] w-0.5 rounded-full" />
-        </div>
-        <p className="max-w-md text-xl font-medium tracking-tight text-balance">{t('auth.pitch')}</p>
+      <aside className="m-3 hidden flex-col justify-center gap-12 overflow-hidden rounded-2xl bg-(--auth-panel) p-14 text-white lg:flex">
+        <PlanAnimation />
+        <p className="auth-form max-w-md text-2xl font-medium tracking-tight text-balance">{t('auth.pitch')}</p>
       </aside>
     </div>
   );

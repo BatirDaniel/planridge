@@ -18,6 +18,8 @@ Project management for small teams: tasks, boards, timelines, a shared calendar,
 
 ## Screenshots
 
+![Sign-in page](docs/screenshots/login.png)
+
 | Board | Task details |
 | --- | --- |
 | ![Kanban board](docs/screenshots/board.png) | ![Task details](docs/screenshots/task.png) |

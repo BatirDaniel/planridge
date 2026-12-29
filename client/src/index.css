@@ -236,8 +236,46 @@ body {
   font-feature-settings: 'tnum' 1;
 }
 
+/* Sign in and sign up use the brand color for the button, links and focus ring. */
+.auth-theme {
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --ring: #14b8a6;
+  --auth-panel: #0f766e;
+  --auth-today: 58%;
+}
+
+.dark .auth-theme {
+  --primary: #2dd4bf;
+  --primary-foreground: #042f2e;
+  --auth-panel: #115e59;
+}
+
+.auth-form { animation: auth-rise 500ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.auth-row { animation: auth-rise 500ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.auth-today {
+  left: var(--auth-today);
+  animation: auth-today 2600ms 450ms cubic-bezier(0.3, 0, 0.15, 1) both;
+}
+.auth-progress {
+  clip-path: inset(0 calc(100% - var(--auth-today)) 0 0);
+  animation: auth-progress 2600ms 450ms cubic-bezier(0.3, 0, 0.15, 1) both;
+}
+
+@keyframes auth-rise {
+  from { opacity: 0; transform: translateY(12px); }
+}
+@keyframes auth-today {
+  from { left: 0%; opacity: 0; }
+  12% { opacity: 1; }
+}
+@keyframes auth-progress {
+  from { clip-path: inset(0 100% 0 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
+    animation-delay: 0s !important;
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
