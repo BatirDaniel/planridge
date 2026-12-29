@@ -7,6 +7,8 @@ import { z } from 'zod';
 import { toast } from 'sonner';
 
 import { projectsApi } from '@/api/projects';
+import { PROJECT_COLORS } from '@/lib/ui';
+import { ColorPicker } from '@/components/color-picker';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -26,8 +28,6 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-
-const COLORS = ['#2563eb', '#0891b2', '#4f46e5', '#0ea5e9', '#6366f1', '#0d9488', '#7c3aed', '#2dd4bf'];
 
 type FormValues = { name: string; identifier: string; description?: string; color: string };
 
@@ -54,7 +54,7 @@ export function CreateProjectDialog({
 
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { name: '', identifier: '', description: '', color: COLORS[0] },
+    defaultValues: { name: '', identifier: '', description: '', color: PROJECT_COLORS[0] },
   });
 
   const createMutation = useMutation({
@@ -154,18 +154,7 @@ export function CreateProjectDialog({
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>{t('project.color')}</FormLabel>
-                  <div className="flex gap-2">
-                    {COLORS.map((c) => (
-                      <button
-                        type="button"
-                        key={c}
-                        onClick={() => field.onChange(c)}
-                        className="size-6 rounded-full transition-transform data-[active=true]:scale-110 data-[active=true]:ring-2 data-[active=true]:ring-offset-2 data-[active=true]:ring-foreground"
-                        data-active={field.value === c}
-                        style={{ backgroundColor: c }}
-                      />
-                    ))}
-                  </div>
+                  <ColorPicker colors={PROJECT_COLORS} value={field.value} onChange={field.onChange} />
                 </FormItem>
               )}
             />

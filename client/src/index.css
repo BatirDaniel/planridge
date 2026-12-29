@@ -1,62 +1,66 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/lora";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --radius: 0.5rem;
+  --radius: 0.625rem;
 
-  /* Neutral base: zinc */
+  /* shadcn/ui zinc */
   --background: oklch(1 0 0);
-  --foreground: oklch(0.141 0.005 285.8);
+  --foreground: oklch(0.141 0.005 285.823);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.141 0.005 285.8);
+  --card-foreground: oklch(0.141 0.005 285.823);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.141 0.005 285.8);
-  --muted: oklch(0.967 0.001 286.4);
-  --muted-foreground: oklch(0.492 0.007 285.9);
-  --border: oklch(0.92 0.004 286.3);
-  --input: oklch(0.92 0.004 286.3);
-  --ring: oklch(0.554 0.192 262.2);
-
-  /* Single accent: blue */
-  --primary: oklch(0.554 0.192 262.2);
+  --popover-foreground: oklch(0.141 0.005 285.823);
+  --primary: oklch(0.21 0.006 285.885);
   --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.967 0.001 286.4);
-  --secondary-foreground: oklch(0.21 0.006 285.9);
-  --accent: oklch(0.967 0.001 286.4);
-  --accent-foreground: oklch(0.21 0.006 285.9);
-  --destructive: oklch(0.577 0.245 27.3);
+  --secondary: oklch(0.967 0.001 286.375);
+  --secondary-foreground: oklch(0.21 0.006 285.885);
+  --muted: oklch(0.967 0.001 286.375);
+  --muted-foreground: oklch(0.52 0.016 285.938);
+  --accent: oklch(0.967 0.001 286.375);
+  --accent-foreground: oklch(0.21 0.006 285.885);
+  --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.92 0.004 286.32);
+  --input: oklch(0.92 0.004 286.32);
+  --ring: oklch(0.705 0.015 286.067);
+
+  /* The one brand color: the thread in the logo. Used for progress and "you are here", never for buttons. */
+  --brand: oklch(0.6 0.104 184.704);
 
   /* Sidebar (shell) */
-  --sidebar: oklch(0.185 0.012 285.9);
-  --sidebar-foreground: oklch(0.92 0.004 286.3);
-  --sidebar-primary: oklch(0.554 0.192 262.2);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.141 0.005 285.823);
+  --sidebar-primary: oklch(0.21 0.006 285.885);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.26 0.01 285.9);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.28 0.01 285.9);
-  --sidebar-ring: oklch(0.554 0.192 262.2);
+  --sidebar-accent: oklch(0.945 0.002 286.375);
+  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
+  --sidebar-border: oklch(0.92 0.004 286.32);
+  --sidebar-ring: oklch(0.705 0.015 286.067);
 
   /* Status — shown as small dots / colored text, never large fills */
   --status-todo: oklch(0.551 0.014 285.9);
-  --status-progress: oklch(0.623 0.188 259.8);
-  --status-review: oklch(0.769 0.165 70.1);
-  --status-done: oklch(0.648 0.15 160.1);
-  --status-onhold: oklch(0.705 0.191 47.6);
+  --status-progress: oklch(0.546 0.215 262.9);
+  --status-review: oklch(0.555 0.13 66.4);
+  --status-done: oklch(0.53 0.12 163);
+  --status-onhold: oklch(0.553 0.17 38.4);
   --status-rejected: oklch(0.577 0.245 27.3);
 
   /* Priority */
   --priority-low: oklch(0.551 0.014 285.9);
-  --priority-med: oklch(0.623 0.188 259.8);
-  --priority-high: oklch(0.705 0.191 47.6);
+  --priority-med: oklch(0.546 0.215 262.9);
+  --priority-high: oklch(0.553 0.17 38.4);
   --priority-urgent: oklch(0.577 0.245 27.3);
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  --font-serif: 'Lora', ui-serif, Georgia, 'Times New Roman', serif;
-  --font-size-base: 13px;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-serif: 'Lora Variable', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-size-base: 14px;
 }
 
 * {
@@ -107,35 +111,47 @@
 .wiki-prose hr { border: none; border-top: 1px solid var(--border); margin: 1.2em 0; }
 
 .dark {
-  --background: oklch(0.141 0.005 285.8);
+  --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.985 0 0);
-  --card: oklch(0.185 0.012 285.9);
+  --card: oklch(0.21 0.006 285.885);
   --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.185 0.012 285.9);
+  --popover: oklch(0.21 0.006 285.885);
   --popover-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.26 0.01 285.9);
-  --muted-foreground: oklch(0.65 0.01 286);
+  --primary: oklch(0.92 0.004 286.32);
+  --primary-foreground: oklch(0.21 0.006 285.885);
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.274 0.006 286.033);
+  --muted-foreground: oklch(0.705 0.015 286.067);
+  --accent: oklch(0.274 0.006 286.033);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.141 0.005 285.823);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.623 0.188 259.8);
+  --ring: oklch(0.552 0.016 285.938);
 
-  --primary: oklch(0.623 0.188 259.8);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.26 0.01 285.9);
-  --secondary-foreground: oklch(0.985 0 0);
-  --accent: oklch(0.26 0.01 285.9);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.65 0.22 27.3);
-  --destructive-foreground: oklch(0.985 0 0);
+  --brand: oklch(0.777 0.152 181.912);
 
-  --sidebar: oklch(0.13 0.005 285.8);
-  --sidebar-foreground: oklch(0.92 0.004 286.3);
-  --sidebar-primary: oklch(0.623 0.188 259.8);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.22 0.008 285.9);
+  --status-todo: oklch(0.705 0.015 286.067);
+  --status-progress: oklch(0.707 0.165 254.624);
+  --status-review: oklch(0.828 0.15 84.4);
+  --status-done: oklch(0.765 0.15 163.2);
+  --status-onhold: oklch(0.75 0.16 55.9);
+  --status-rejected: oklch(0.704 0.191 22.216);
+  --priority-low: oklch(0.705 0.015 286.067);
+  --priority-med: oklch(0.707 0.165 254.624);
+  --priority-high: oklch(0.75 0.16 55.9);
+  --priority-urgent: oklch(0.704 0.191 22.216);
+
+  --sidebar: oklch(0.18 0.006 285.885);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.92 0.004 286.32);
+  --sidebar-primary-foreground: oklch(0.21 0.006 285.885);
+  --sidebar-accent: oklch(0.274 0.006 286.033);
   --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 8%);
-  --sidebar-ring: oklch(0.623 0.188 259.8);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.552 0.016 285.938);
 }
 
 @theme inline {
@@ -158,6 +174,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-brand: var(--brand);
 
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -204,12 +221,24 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-* {
-  box-sizing: border-box;
-  border-color: var(--border);
+/* Layered, so border utilities such as border-transparent can override it. */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
 }
 
 .font-mono-key {
   font-family: var(--font-mono);
   font-feature-settings: 'tnum' 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

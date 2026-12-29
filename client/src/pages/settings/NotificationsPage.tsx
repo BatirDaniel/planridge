@@ -7,14 +7,10 @@ import { usersApi } from '@/api/users';
 import { NotificationTypesList } from '@/lib/notifications';
 import type { NotificationPreferences } from '@/types';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Switch } from '@/components/ui/switch';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 
 export function NotificationsPage() {
   const { t } = useTranslation();
@@ -36,11 +32,11 @@ export function NotificationsPage() {
     onError: () => toast.error(t('settings.saveFailed')),
   });
 
-  function toggleChannel(type: string, channel: 'inApp' | 'email' | 'push') {
+  function toggleInApp(type: string) {
     setPrefs((prev) => {
       if (!prev) return prev;
       const current = prev.types[type] ?? { inApp: false, email: false, push: false };
-      return { ...prev, types: { ...prev.types, [type]: { ...current, [channel]: !current[channel] } } };
+      return { ...prev, types: { ...prev.types, [type]: { ...current, inApp: !current.inApp } } };
     });
   }
 
@@ -68,24 +64,16 @@ export function NotificationsPage() {
               <TableRow>
                 <TableHead>{t('notifications.type')}</TableHead>
                 <TableHead className="text-center">{t('notifications.inApp')}</TableHead>
-                <TableHead className="text-center">{t('notifications.email')}</TableHead>
-                <TableHead className="text-center">{t('notifications.push')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {NotificationTypesList.map((type) => {
-                const channels = prefs.types[type] ?? { inApp: false, email: false, push: false };
+                const channels = prefs.types[type] ?? { inApp: true, email: false, push: false };
                 return (
                   <TableRow key={type}>
                     <TableCell className="font-medium">{t(`notifications.${type}`)}</TableCell>
                     <TableCell className="text-center">
-                      <Checkbox checked={channels.inApp} onCheckedChange={() => toggleChannel(type, 'inApp')} />
-                    </TableCell>
-                    <TableCell className="text-center">
-                      <Checkbox checked={channels.email} onCheckedChange={() => toggleChannel(type, 'email')} />
-                    </TableCell>
-                    <TableCell className="text-center">
-                      <Checkbox checked={channels.push} onCheckedChange={() => toggleChannel(type, 'push')} />
+                      <Checkbox aria-label={t(`notifications.${type}`)} checked={channels.inApp} onCheckedChange={() => toggleInApp(type)} />
                     </TableCell>
                   </TableRow>
                 );
@@ -93,61 +81,6 @@ export function NotificationsPage() {
             </TableBody>
           </Table>
         </div>
-      </Card>
-
-      <Card>
-        <CardContent className="pt-6 space-y-4">
-          <h3 className="text-sm font-semibold">{t('notifications.digestTitle')}</h3>
-          <div className="space-y-1.5">
-            <Label>{t('notifications.digest')}</Label>
-            <ToggleGroup
-              type="single"
-              variant="outline"
-              value={prefs.digest}
-              onValueChange={(v) => v && setPrefs((prev) => (prev ? { ...prev, digest: v as NotificationPreferences['digest'] } : prev))}
-            >
-              <ToggleGroupItem value="none">{t('notifications.digestNone')}</ToggleGroupItem>
-              <ToggleGroupItem value="daily">{t('notifications.digestDaily')}</ToggleGroupItem>
-              <ToggleGroupItem value="weekly">{t('notifications.digestWeekly')}</ToggleGroupItem>
-            </ToggleGroup>
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardContent className="pt-6 space-y-4">
-          <h3 className="text-sm font-semibold">{t('notifications.quietHoursTitle')}</h3>
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm font-medium">{t('notifications.quietHoursEnable')}</p>
-              <p className="text-muted-foreground text-xs">{t('notifications.quietHoursHint')}</p>
-            </div>
-            <Switch
-              checked={prefs.quietHoursEnabled}
-              onCheckedChange={(v) => setPrefs((prev) => (prev ? { ...prev, quietHoursEnabled: v } : prev))}
-            />
-          </div>
-          {prefs.quietHoursEnabled && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <Label>{t('notifications.quietHoursFrom')}</Label>
-                <Input
-                  type="time"
-                  value={prefs.quietHoursStart ?? '22:00'}
-                  onChange={(e) => setPrefs((prev) => (prev ? { ...prev, quietHoursStart: e.target.value } : prev))}
-                />
-              </div>
-              <div className="space-y-1.5">
-                <Label>{t('notifications.quietHoursTo')}</Label>
-                <Input
-                  type="time"
-                  value={prefs.quietHoursEnd ?? '08:00'}
-                  onChange={(e) => setPrefs((prev) => (prev ? { ...prev, quietHoursEnd: e.target.value } : prev))}
-                />
-              </div>
-            </div>
-          )}
-        </CardContent>
       </Card>
 
       <div className="flex justify-end">

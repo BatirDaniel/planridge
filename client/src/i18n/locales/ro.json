@@ -49,7 +49,8 @@
     "haveAccount": "Ai deja cont?",
     "signIn": "Autentifică-te",
     "loginFailed": "Autentificare eșuată.",
-    "registerFailed": "Înregistrare eșuată."
+    "registerFailed": "Înregistrare eșuată.",
+    "pitch": "Vezi ce a întârziat, ce urmează și cine se ocupă, fără să întrebi pe nimeni."
   },
   "nav": {
     "projects": "Proiecte",
@@ -66,12 +67,14 @@
     "time": "Timp",
     "team": "Echipă",
     "notifications": "Notificări",
-    "calendar": "Calendar"
+    "calendar": "Calendar",
+    "overview": "Sumar",
+    "projectSettings": "Setări proiect"
   },
   "command": {
     "title": "Comandă rapidă",
     "description": "Navighează sau creează",
-    "placeholder": "Caută un proiect sau o acțiune...",
+    "placeholder": "Caută sarcini, pagini și proiecte...",
     "actions": "Acțiuni",
     "allProjects": "Toate proiectele",
     "newProject": "Proiect nou",
@@ -85,7 +88,9 @@
     "noProjects": "Nu ai încă niciun proiect.",
     "createFirst": "Creează primul tău proiect",
     "activeOf": "{{count}} active / {{total}}",
-    "archived": "Arhivat"
+    "archived": "Arhivat",
+    "searchPlaceholder": "Caută proiecte...",
+    "closedOf": "{{closed}} din {{total}} închise"
   },
   "project": {
     "newProject": "Proiect nou",
@@ -202,11 +207,11 @@
     "createPage": "Creează pagina",
     "history": "Istoric",
     "versionHistory": "Istoricul versiunilor",
-    "versionHistoryDesc": "Fiecare modificare salvată este păstrată aici, ca să poți revedea sau restaura o versiune anterioară.",
+    "versionHistoryDesc": "Versiunile anterioare ale paginii. Modificările făcute la mai puțin de zece minute una de alta intră în aceeași versiune.",
     "backToList": "Înapoi la listă",
     "savedBy": "Salvat de {{name}} pe {{date}}",
     "restoreThisVersion": "Restaurează această versiune",
-    "noVersionsYet": "Nu există încă versiuni anterioare — vor apărea aici după următoarea salvare.",
+    "noVersionsYet": "Nu există încă versiuni anterioare. Prima apare când modifici pagina la mai mult de zece minute după ultima schimbare.",
     "newFolder": "Folder nou",
     "createDialogDesc": "Dă-i un titlu — îl poți redenumi oricând mai târziu.",
     "moveTo": "Mută în…",
@@ -386,17 +391,10 @@
     "email": "Email",
     "push": "Push",
     "taskAssigned": "Sarcină atribuită mie",
-    "taskDueSoon": "Sarcină cu termen apropiat",
-    "taskOverdue": "Sarcină întârziată",
     "mentioned": "Menționat într-un comentariu",
     "newComment": "Comentariu nou",
-    "projectUpdate": "Actualizare proiect",
     "taskStatusChanged": "Status sarcină schimbat",
-    "priorityChanged": "Prioritate schimbată",
-    "milestoneReached": "Etapă atinsă",
     "projectMemberChanges": "Modificări membri proiect",
-    "invitations": "Invitații",
-    "systemNotifications": "Notificări de sistem",
     "digestTitle": "Rezumat",
     "digest": "Rezumat email",
     "digestNone": "Fără rezumat",
@@ -407,8 +405,8 @@
     "quietHoursHint": "Notificările sunt oprite în acest interval.",
     "quietHoursFrom": "De la",
     "quietHoursTo": "Până la",
-    "eventInvitation": "Invitat la un eveniment",
-    "eventUpdated": "Eveniment actualizat sau anulat"
+    "eventInvitation": "Invitație la un eveniment",
+    "eventUpdated": "Eveniment reprogramat sau anulat"
   },
   "workingHours": {
     "title": "Program de lucru",
@@ -568,5 +566,41 @@
     "responseAccepted": "Accepți",
     "responseDeclined": "Refuzi",
     "responseTentative": "Poate"
+  },
+  "overview": {
+    "greeting": "Salut, {{name}}",
+    "subtitle": "Munca ta din toate proiectele.",
+    "openTasks": "Sarcini deschise",
+    "overdue": "Întârziate",
+    "dueThisWeek": "Scadente în următoarele 7 zile",
+    "hoursThisWeek": "Ore înregistrate în 7 zile",
+    "nextTasks": "Urmează",
+    "noTasks": "Nu ai nicio sarcină atribuită acum.",
+    "upcomingEvents": "Următoarele 7 zile",
+    "noEvents": "Niciun eveniment în următoarele 7 zile.",
+    "byStatus": "Sarcinile mele după stare",
+    "today": "Astăzi",
+    "tomorrow": "Mâine"
+  },
+  "projectSettings": {
+    "details": "Detalii",
+    "adminsOnly": "Doar administratorii proiectului pot schimba aceste setări.",
+    "archiveTitle": "Arhivează proiectul",
+    "restoreTitle": "Restaurează proiectul",
+    "archiveDesc": "Proiectele arhivate își păstrează datele și trec la sfârșitul listei de proiecte.",
+    "deleteTitle": "Șterge proiectul",
+    "deleteDesc": "Șterge proiectul cu toate sarcinile, comentariile, orele, evenimentele și paginile wiki. Acțiunea nu poate fi anulată.",
+    "deleteConfirm": "Scrie „{{name}}” ca să ștergi proiectul și tot ce conține.",
+    "deletedToast": "Proiectul „{{name}}” a fost șters"
+  },
+  "errors": {
+    "notFoundTitle": "Pagina nu a fost găsită",
+    "notFoundBody": "Adresa poate fi greșită sau pagina a fost ștearsă.",
+    "goToOverview": "Mergi la sumar",
+    "crashTitle": "Pagina s-a oprit",
+    "crashBody": "Reîncarcă pentru a continua. Modificările salvate nu sunt afectate.",
+    "reload": "Reîncarcă",
+    "loadFailed": "Sarcinile tale nu au putut fi încărcate. Verifică conexiunea și încearcă din nou.",
+    "retry": "Încearcă din nou"
   }
 }

@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -6,7 +7,6 @@ import {
   Clock,
   Download,
   KeyRound,
-  Link2,
   Monitor,
   Settings2,
   ShieldAlert,
@@ -14,11 +14,8 @@ import {
   UserCog,
 } from 'lucide-react';
 
+import { PageHeader } from '@/components/page-header';
 import { cn } from '@/lib/utils';
-import { Separator } from '@/components/ui/separator';
-import { SidebarTrigger } from '@/components/ui/sidebar';
-import { ThemeToggle } from '@/components/theme-toggle';
-import { NotificationBell } from '@/components/notification-bell';
 
 export function SettingsLayout() {
   const { t } = useTranslation();
@@ -36,7 +33,6 @@ export function SettingsLayout() {
       label: t('settings.groupWork'),
       items: [
         { to: 'working-hours', label: t('settings.navWorkingHours'), icon: Clock },
-        { to: 'availability', label: t('settings.navAvailability'), icon: UserCog },
         { to: 'calendar', label: t('settings.navCalendar'), icon: CalendarIcon },
       ],
     },
@@ -46,10 +42,6 @@ export function SettingsLayout() {
         { to: 'security/password', label: t('settings.navPassword'), icon: KeyRound },
         { to: 'security/sessions', label: t('settings.navSessions'), icon: Monitor },
       ],
-    },
-    {
-      label: t('settings.groupIntegrations'),
-      items: [{ to: 'integrations/connected-apps', label: t('settings.navConnectedApps'), icon: Link2 }],
     },
     {
       label: t('settings.groupPrivacy'),
@@ -66,15 +58,7 @@ export function SettingsLayout() {
 
   return (
     <div className="flex flex-col h-full">
-      <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
-        <SidebarTrigger />
-        <Separator orientation="vertical" className="h-4" />
-        <h1 className="text-sm font-medium">{t('settings.title')}</h1>
-        <div className="ml-auto flex items-center gap-1">
-          <NotificationBell />
-          <ThemeToggle />
-        </div>
-      </header>
+      <PageHeader title={t('settings.title')} />
 
       <div className="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden min-w-0">
         {/* Desktop: vertical grouped nav. Mobile: horizontal scrolling pill strip. */}
@@ -82,7 +66,7 @@ export function SettingsLayout() {
           <div className="flex md:flex-col gap-1 px-3 py-2 md:py-0 w-max md:w-auto">
             {groups.map((group) => (
               <div key={group.label} className="md:mb-4 flex md:block gap-1 shrink-0">
-                <span className="hidden md:block text-muted-foreground px-2 pb-1 text-xs font-semibold uppercase tracking-wide">
+                <span className="hidden md:block text-muted-foreground px-2 pb-1 text-xs font-medium">
                   {group.label}
                 </span>
                 {group.items.map((item) => (
@@ -108,8 +92,10 @@ export function SettingsLayout() {
         </nav>
 
         <div className="flex-1 min-w-0 overflow-y-auto">
-          <div className="p-4 md:p-6">
-            <Outlet />
+          <div className="mx-auto max-w-3xl p-4 md:p-8">
+            <Suspense fallback={null}>
+              <Outlet />
+            </Suspense>
           </div>
         </div>
       </div>

@@ -56,7 +56,7 @@ export function AccountManagementPage() {
       </div>
 
       <Card className="border-amber-500/40">
-        <CardContent className="pt-6">
+        <CardContent className="pt-5">
           <h3 className="text-sm font-semibold mb-1">{t('account.deactivateTitle')}</h3>
           <p className="text-muted-foreground text-sm mb-4">{t('account.deactivateDesc')}</p>
           <Button variant="outline" onClick={() => setDeactivateOpen(true)}>
@@ -66,7 +66,7 @@ export function AccountManagementPage() {
       </Card>
 
       <Card className="border-destructive/40">
-        <CardContent className="pt-6">
+        <CardContent className="pt-5">
           <h3 className="text-sm font-semibold mb-1">{t('account.deleteTitle')}</h3>
           <p className="text-muted-foreground text-sm mb-4">{t('account.deleteDesc')}</p>
           <Button variant="destructive" onClick={() => setDeleteOpen(true)}>

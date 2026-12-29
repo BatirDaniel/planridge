@@ -79,7 +79,7 @@ export function PreferencesPage() {
       </div>
 
       <Card>
-        <CardContent className="pt-6 space-y-4">
+        <CardContent className="pt-5 space-y-4">
           <h3 className="text-sm font-semibold">{t('preferences.generalTitle')}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
@@ -161,7 +161,7 @@ export function PreferencesPage() {
       </Card>
 
       <Card>
-        <CardContent className="pt-6 space-y-4">
+        <CardContent className="pt-5 space-y-4">
           <h3 className="text-sm font-semibold">{t('preferences.interfaceTitle')}</h3>
           <div className="space-y-1.5">
             <Label>{t('preferences.appearance')}</Label>
@@ -175,7 +175,7 @@ export function PreferencesPage() {
       </Card>
 
       <Card>
-        <CardContent className="pt-6 space-y-4">
+        <CardContent className="pt-5 space-y-4">
           <h3 className="text-sm font-semibold">{t('preferences.defaultViewTitle')}</h3>
           <div className="space-y-1.5">
             <Label>{t('preferences.defaultView')}</Label>
@@ -189,7 +189,7 @@ export function PreferencesPage() {
       </Card>
 
       <Card>
-        <CardContent className="pt-6 space-y-1">
+        <CardContent className="pt-5 space-y-1">
           <h3 className="text-sm font-semibold mb-3">{t('preferences.behaviorTitle')}</h3>
           <ToggleRow
             label={t('preferences.showCompletedTasks')}

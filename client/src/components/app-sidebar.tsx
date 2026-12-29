@@ -1,4 +1,4 @@
-import { NavLink, useNavigate, useParams } from 'react-router-dom';
+import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import {
@@ -7,12 +7,14 @@ import {
   CalendarDays,
   ChevronsUpDown,
   Clock,
+  FolderKanban,
   LayoutDashboard,
   ListTodo,
   LogOut,
   Plus,
   Search,
   Settings,
+  Settings2,
   ShieldCheck,
   Users,
 } from 'lucide-react';
@@ -21,7 +23,9 @@ import { authApi } from '@/api/auth';
 import { projectsApi } from '@/api/projects';
 import { useAuthStore } from '@/store/auth';
 import { initials } from '@/lib/ui';
+import { useProjectPermissions } from '@/lib/useProjectPermissions';
 import { Logo } from '@/components/Logo';
+import { ProjectAvatar } from '@/components/project-avatar';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -56,6 +60,7 @@ export function AppSidebar({
   const navigate = useNavigate();
   const { projectId } = useParams();
   const { user, logout } = useAuthStore();
+  const { canManageMembers } = useProjectPermissions(projectId);
 
   const { data: projects } = useQuery({ queryKey: ['projects'], queryFn: projectsApi.list });
   const currentProject = projects?.find((p) => p.id === projectId);
@@ -65,6 +70,12 @@ export function AppSidebar({
     { to: 'wiki', label: t('nav.wiki'), icon: BookOpen },
     { to: 'time', label: t('nav.time'), icon: Clock },
     { to: 'members', label: t('nav.team'), icon: Users },
+    ...(canManageMembers ? [{ to: 'settings', label: t('nav.projectSettings'), icon: Settings2 }] : []),
+  ];
+  const generalNav = [
+    { to: '/', label: t('nav.overview'), icon: LayoutDashboard, end: true },
+    { to: '/projects', label: t('nav.projects'), icon: FolderKanban, end: true },
+    { to: '/calendar', label: t('nav.calendar'), icon: CalendarDays },
   ];
 
   async function onLogout() {
@@ -75,17 +86,17 @@ export function AppSidebar({
   }
 
   return (
-    <Sidebar collapsible="icon" variant="sidebar">
+    <Sidebar collapsible="icon" variant="inset">
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
-              <NavLink to="/">
+              <Link to="/">
                 <Logo size={22} showText={false} />
                 <span className="font-semibold tracking-tight group-data-[collapsible=icon]:hidden">
                   Planridge
                 </span>
-              </NavLink>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
@@ -109,12 +120,7 @@ export function AppSidebar({
                 size="lg"
                 className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
               >
-                <div
-                  className="flex size-6 shrink-0 items-center justify-center rounded-md text-xs font-bold text-white"
-                  style={{ backgroundColor: currentProject?.color ?? 'var(--primary)' }}
-                >
-                  {currentProject?.name?.[0]?.toUpperCase() ?? '·'}
-                </div>
+                <ProjectAvatar name={currentProject?.name} color={currentProject?.color} />
                 <div className="flex flex-col gap-0.5 leading-none group-data-[collapsible=icon]:hidden">
                   <span className="truncate text-sm font-medium">{currentProject?.name ?? '···'}</span>
                   <span className="text-muted-foreground truncate text-xs">{currentProject?.identifier}</span>
@@ -127,12 +133,7 @@ export function AppSidebar({
               <DropdownMenuSeparator />
               {projects?.map((p) => (
                 <DropdownMenuItem key={p.id} onSelect={() => navigate(`/projects/${p.id}`)}>
-                  <div
-                    className="flex size-5 shrink-0 items-center justify-center rounded text-[10px] font-bold text-white"
-                    style={{ backgroundColor: p.color }}
-                  >
-                    {p.name[0]?.toUpperCase()}
-                  </div>
+                  <ProjectAvatar name={p.name} color={p.color} className="size-5 rounded text-[10px]" />
                   {p.name}
                 </DropdownMenuItem>
               ))}
@@ -153,22 +154,16 @@ export function AppSidebar({
           <SidebarGroupLabel>{t('nav.general')}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild tooltip={t('nav.projects')}>
-                  <NavLink to="/" end>
-                    <LayoutDashboard />
-                    <span>{t('nav.projects')}</span>
-                  </NavLink>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild tooltip={t('nav.calendar')}>
-                  <NavLink to="/calendar">
-                    <CalendarDays />
-                    <span>{t('nav.calendar')}</span>
-                  </NavLink>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
+              {generalNav.map((item) => (
+                <SidebarMenuItem key={item.to}>
+                  <SidebarMenuButton asChild tooltip={item.label}>
+                    <NavLink to={item.to} end={item.end}>
+                      <item.icon />
+                      <span>{item.label}</span>
+                    </NavLink>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
@@ -181,13 +176,35 @@ export function AppSidebar({
                 {projectNav.map((item) => (
                   <SidebarMenuItem key={item.label}>
                     <SidebarMenuButton asChild tooltip={item.label}>
-                      <NavLink to={`/projects/${projectId}/${item.to}`} end={item.end}>
+                      <NavLink to={item.to ? `/projects/${projectId}/${item.to}` : `/projects/${projectId}`} end={item.end}>
                         <item.icon />
                         <span>{item.label}</span>
                       </NavLink>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        )}
+        {!projectId && !!projects?.length && (
+          <SidebarGroup className="group-data-[collapsible=icon]:hidden">
+            <SidebarGroupLabel>{t('nav.projects')}</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {projects
+                  .filter((p) => !p.isArchived)
+                  .slice(0, 8)
+                  .map((p) => (
+                    <SidebarMenuItem key={p.id}>
+                      <SidebarMenuButton asChild>
+                        <NavLink to={`/projects/${p.id}`}>
+                          <ProjectAvatar name={p.name} color={p.color} className="size-5 rounded text-[10px]" />
+                          <span>{p.name}</span>
+                        </NavLink>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
@@ -200,7 +217,7 @@ export function AppSidebar({
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <SidebarMenuButton size="lg">
-                  <Avatar className="size-6">
+                  <Avatar className="size-7">
                     <AvatarFallback style={{ backgroundColor: user?.avatarColor }}>
                       {user ? initials(user.fullName) : ''}
                     </AvatarFallback>

@@ -63,7 +63,8 @@ export function WikiEditor({ content, editable, onChange }: WikiEditorProps) {
   });
 
   React.useEffect(() => {
-    editor?.setEditable(editable);
+    // No update event: switching modes is not an edit and must not trigger autosave.
+    editor?.setEditable(editable, false);
   }, [editable, editor]);
 
   async function insertImage() {

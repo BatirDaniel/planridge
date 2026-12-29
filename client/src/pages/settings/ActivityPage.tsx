@@ -27,9 +27,9 @@ export function ActivityPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {items.map((item) => (
           <Card key={item.label}>
-            <CardContent className="pt-6">
-              <item.icon className="text-primary mb-2 size-4" />
-              {isLoading ? <Skeleton className="h-7 w-12" /> : <p className="text-2xl font-bold">{item.value ?? 0}</p>}
+            <CardContent className="pt-5">
+              <item.icon className="text-muted-foreground mb-2 size-4" />
+              {isLoading ? <Skeleton className="h-7 w-12" /> : <p className="text-2xl font-semibold tracking-tight tabular-nums">{item.value ?? 0}</p>}
               <p className="text-muted-foreground text-xs">{item.label}</p>
             </CardContent>
           </Card>

@@ -80,7 +80,7 @@ export function ProfilePage() {
       </div>
 
       <Card>
-        <CardContent className="pt-6 space-y-5">
+        <CardContent className="pt-5 space-y-5">
           <div className="flex items-center gap-4">
             <div className="relative">
               <Avatar className="size-16">

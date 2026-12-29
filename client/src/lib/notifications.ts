@@ -1,14 +1,10 @@
+/** The notifications the server sends. Keep in step with NotificationTypes.All on the server. */
 export const NotificationTypesList = [
   'taskAssigned',
-  'taskDueSoon',
-  'taskOverdue',
+  'taskStatusChanged',
   'mentioned',
   'newComment',
-  'projectUpdate',
-  'taskStatusChanged',
-  'priorityChanged',
-  'milestoneReached',
   'projectMemberChanges',
-  'invitations',
-  'systemNotifications',
+  'eventInvitation',
+  'eventUpdated',
 ] as const;

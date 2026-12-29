@@ -8,17 +8,14 @@ import { permissionsApi } from '@/api/permissions';
 import { useAuthStore } from '@/store/auth';
 import { formatDate, initials } from '@/lib/ui';
 import type { SystemRole } from '@/types';
+import { PageHeader } from '@/components/page-header';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Separator } from '@/components/ui/separator';
-import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { ThemeToggle } from '@/components/theme-toggle';
-import { NotificationBell } from '@/components/notification-bell';
 
 const ROLES: SystemRole[] = [0, 1, 2];
 
@@ -62,11 +59,7 @@ export function AdministrationPage() {
   if (currentUser && !isManagerOrAdmin) {
     return (
       <div className="flex flex-col h-full">
-        <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
-          <SidebarTrigger />
-          <Separator orientation="vertical" className="h-4" />
-          <h1 className="text-sm font-medium">{t('admin.title')}</h1>
-        </header>
+        <PageHeader title={t('nav.administration')} />
         <div className="flex-1 flex items-center justify-center text-muted-foreground text-sm">
           {t('admin.accessDenied')}
         </div>
@@ -84,15 +77,7 @@ export function AdministrationPage() {
 
   return (
     <div className="flex flex-col h-full">
-      <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
-        <SidebarTrigger />
-        <Separator orientation="vertical" className="h-4" />
-        <h1 className="text-sm font-medium">{t('admin.title')}</h1>
-        <div className="ml-auto flex items-center gap-1">
-          <NotificationBell />
-          <ThemeToggle />
-        </div>
-      </header>
+      <PageHeader title={t('nav.administration')} />
 
       <div className="flex-1 min-h-0 overflow-auto p-6">
         <div className="space-y-6">
@@ -108,9 +93,9 @@ export function AdministrationPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
             {statCards.map((s) => (
               <Card key={s.label}>
-                <CardContent className="pt-4">
-                  <s.icon className="text-primary size-4 mb-2" />
-                  <p className="text-2xl font-bold">{s.value ?? '—'}</p>
+                <CardContent className="pt-5">
+                  <s.icon className="text-muted-foreground size-4 mb-2" />
+                  <p className="text-2xl font-semibold tracking-tight tabular-nums">{s.value ?? '—'}</p>
                   <p className="text-muted-foreground text-xs">{s.label}</p>
                 </CardContent>
               </Card>

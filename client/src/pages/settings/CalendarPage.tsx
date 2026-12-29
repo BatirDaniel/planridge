@@ -56,7 +56,7 @@ export function CalendarPage() {
       </div>
 
       <Card>
-        <CardContent className="pt-6 space-y-4">
+        <CardContent className="pt-5 space-y-4">
           <div className="space-y-1.5">
             <Label>{t('calendarSettings.defaultView')}</Label>
             <ToggleGroup

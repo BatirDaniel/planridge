@@ -77,7 +77,7 @@ export function WorkingHoursPage() {
       </div>
 
       <Card>
-        <CardContent className="pt-6 space-y-5">
+        <CardContent className="pt-5 space-y-5">
           <div className="space-y-1.5">
             <Label>{t('workingHours.workingDays')}</Label>
             <div className="flex gap-1.5 flex-wrap">

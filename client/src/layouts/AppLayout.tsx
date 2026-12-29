@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import * as React from 'react';
 import { Outlet } from 'react-router-dom';
 
@@ -25,7 +26,9 @@ export function AppLayout() {
     <SidebarProvider>
       <AppSidebar onOpenCommand={() => setCommandOpen(true)} onCreateProject={() => setCreateProjectOpen(true)} />
       <SidebarInset>
-        <Outlet />
+        <Suspense fallback={null}>
+          <Outlet />
+        </Suspense>
       </SidebarInset>
 
       <CommandPalette
