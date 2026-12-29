@@ -74,9 +74,9 @@ export function CreateWorkPackageDialog({
   const schema = z.object({
     subject: z.string().min(1, t('workPackage.titleRequired')).max(200),
     description: z.string().max(4000).optional(),
-    type: z.coerce.number(),
-    status: z.coerce.number(),
-    priority: z.coerce.number(),
+    type: z.coerce.number<number>(),
+    status: z.coerce.number<number>(),
+    priority: z.coerce.number<number>(),
     assigneeIds: z.array(z.string()),
     parentId: z.string().nullable(),
   });

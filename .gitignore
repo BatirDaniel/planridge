@@ -8,6 +8,8 @@ dist/
 *.tsbuildinfo
 TestResults/
 coverage/
+*.log
+*.local
 
 # Secrets and local configuration (commit *.example files instead)
 .env

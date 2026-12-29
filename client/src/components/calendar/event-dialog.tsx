@@ -74,7 +74,7 @@ export function EventDialog({ projectId, open, onOpenChange, defaultDate, defaul
     description: z.string().max(4000).optional(),
     location: z.string().max(200).optional(),
     meetingUrl: z.string().max(500).optional(),
-    type: z.coerce.number(),
+    type: z.coerce.number<number>(),
     isAllDay: z.boolean(),
     startDate: z.string().min(1),
     startTime: z.string(),
