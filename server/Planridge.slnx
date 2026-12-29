@@ -3,4 +3,5 @@
   <Project Path="Planridge.Application/Planridge.Application.csproj" />
   <Project Path="Planridge.Domain/Planridge.Domain.csproj" />
   <Project Path="Planridge.Infrastructure/Planridge.Infrastructure.csproj" />
+  <Project Path="Planridge.Tests/Planridge.Tests.csproj" />
 </Solution>
