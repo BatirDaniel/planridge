@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Infrastructure depends on Domain only (not Application) — this keeps the dependency graph acyclic
+  <!-- Infrastructure depends on Domain only (not Application). This keeps the dependency graph acyclic
        so Application can, in turn, depend on Infrastructure directly for its use-case classes (see
        Planridge.Application.csproj) without a circular project reference. -->
   <ItemGroup>

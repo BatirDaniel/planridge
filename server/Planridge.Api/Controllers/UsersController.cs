@@ -299,7 +299,7 @@ public class UsersController : ControllerBase
     // --- Administration ---
     // Which workspace role can view the Administration area, change roles, deactivate/delete
     // users, etc. is driven by the Permission/RolePermission tables (see PermissionsController),
-    // not by hardcoded role comparisons — an Admin can regrant these from the Administration UI.
+    // not by hardcoded role comparisons. An Admin can regrant these from the Administration UI.
 
     [HttpGet("admin/all")]
     public async Task<ActionResult<List<object>>> AdminListUsers()

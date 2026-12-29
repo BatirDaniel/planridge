@@ -124,7 +124,7 @@ export function WorkPackageDataTable({ projectIdentifier, items, onSelect }: Pro
   });
 
   // Grouping by status is done manually (rather than via TanStack's built-in
-  // grouped/expanded row models) — cheap for this data size and sidesteps it.
+  // grouped/expanded row models). It is cheap for this data size and sidesteps it.
   const rowsByStatus = React.useMemo(() => {
     const map = new Map<number, Row<WorkPackage>[]>();
     for (const row of table.getRowModel().rows) map.set(row.original.status, [...(map.get(row.original.status) ?? []), row]);

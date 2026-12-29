@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Planridge.Application.WorkPackages;
 
-/// <summary>Status-only update (used by the calendar/list quick-actions) — auto-completes progress to 100%
+/// <summary>Status-only update (used by the calendar/list quick-actions). Auto-completes progress to 100%
 /// when the task is closed, and notifies assignees when the status actually changes.</summary>
 public class UpdateWorkPackageStatus
 {

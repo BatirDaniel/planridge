@@ -4,7 +4,7 @@ namespace Planridge.Infrastructure.Services;
 
 public record ParsedUserAgent(string Browser, string OperatingSystem, string Device);
 
-/// <summary>Lightweight heuristic User-Agent parser — good enough for the "Active Sessions" display, not a full UA database.</summary>
+/// <summary>Lightweight heuristic User-Agent parser, good enough for the "Active Sessions" display, not a full UA database.</summary>
 public static class UserAgentParser
 {
     public static ParsedUserAgent Parse(string? userAgent)

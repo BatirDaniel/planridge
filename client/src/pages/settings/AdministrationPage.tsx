@@ -95,7 +95,7 @@ export function AdministrationPage() {
               <Card key={s.label}>
                 <CardContent className="pt-5">
                   <s.icon className="text-muted-foreground size-4 mb-2" />
-                  <p className="text-2xl font-semibold tracking-tight tabular-nums">{s.value ?? '—'}</p>
+                  <p className="text-2xl font-semibold tracking-tight tabular-nums">{s.value ?? '-'}</p>
                   <p className="text-muted-foreground text-xs">{s.label}</p>
                 </CardContent>
               </Card>

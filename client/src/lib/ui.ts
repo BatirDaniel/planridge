@@ -34,7 +34,7 @@ export function initials(name: string): string {
 }
 
 export function formatDate(date?: string | null): string {
-  if (!date) return '—';
+  if (!date) return '-';
   const locale = DATE_LOCALES[i18n.language] ?? 'en-US';
   // parseISO reads date-only values as local days, so they never shift by one west of UTC.
   return parseISO(date).toLocaleDateString(locale, { day: '2-digit', month: 'short', year: 'numeric' });
@@ -45,7 +45,7 @@ export function isOverdue(item: { dueDate?: string | null; status: WorkPackageSt
   return !!item.dueDate && item.status !== 4 && item.status !== 5 && item.dueDate.slice(0, 10) < format(new Date(), 'yyyy-MM-dd');
 }
 
-/** Short ticket key like "PLT-142" — mono, used as a stable per-project sequential id. */
+/** Short ticket key like "PLT-142". Shown in the mono font and used as a stable per-project sequential id. */
 export function ticketKey(projectIdentifier: string, seq: number): string {
   return `${projectIdentifier.slice(0, 4).toUpperCase()}-${seq}`;
 }

@@ -26,7 +26,7 @@ public record RespondToEventDto(AttendeeResponse Response);
 
 public record RescheduleCalendarEventDto(DateTime StartsAt, DateTime EndsAt);
 
-/// <summary>A task flattened for the calendar/backlog views — carries its project so the global view can show/color it.</summary>
+/// <summary>A task flattened for the calendar/backlog views. Carries its project so the global view can show/color it.</summary>
 public record CalendarTaskDto(
     Guid Id, Guid ProjectId, string ProjectName, string ProjectColor, string ProjectIdentifier,
     int Sequence, string Subject, WorkPackageType Type, WorkPackageStatus Status, WorkPackagePriority Priority,

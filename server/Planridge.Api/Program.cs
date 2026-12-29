@@ -83,7 +83,7 @@ builder.Services.AddScoped<OverviewQueries>();
 builder.Services.AddScoped<SearchQueries>();
 builder.Services.AddScoped<IProjectAccess, ProjectAccess>();
 
-// Projects bounded-context use cases (Planridge.Application.Projects) — one class per operation.
+// Projects bounded-context use cases (Planridge.Application.Projects), one class per operation.
 builder.Services.AddScoped<ProjectQueries>();
 builder.Services.AddScoped<CreateProject>();
 builder.Services.AddScoped<UpdateProject>();

@@ -91,7 +91,7 @@ export function GanttView({ items, onSelect }: Props) {
                     width: Math.max(duration * dayWidth - 4, 8),
                     backgroundColor: `var(${statusMeta[w.status].var})`,
                   }}
-                  title={`${w.subject} — ${t(`workPackage.status.${w.status}`)}`}
+                  title={`${w.subject}: ${t(`workPackage.status.${w.status}`)}`}
                 >
                   <span className="text-[10px] font-medium text-white truncate">{w.subject}</span>
                 </button>

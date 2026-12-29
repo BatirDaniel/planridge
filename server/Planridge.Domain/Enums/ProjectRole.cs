@@ -1,6 +1,6 @@
 namespace Planridge.Domain.Enums;
 
-/// <summary>A user's authorization level on a specific project — ordinal-comparable (Owner is the highest).</summary>
+/// <summary>A user's authorization level on a specific project. Values can be compared by order (Owner is the highest).</summary>
 public enum ProjectRole
 {
     Viewer = 0,

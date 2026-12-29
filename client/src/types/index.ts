@@ -1,7 +1,7 @@
 export type UserStatus = 0 | 1 | 2 | 3 | 4; // Available, Away, Busy, DoNotDisturb, Offline
 export const UserStatusValues: UserStatus[] = [0, 1, 2, 3, 4];
 
-/** Workspace-wide role — distinct from the per-project ProjectRole. */
+/** Workspace-wide role, distinct from the per-project ProjectRole. */
 export type SystemRole = 0 | 1 | 2; // Member, Manager, Admin
 export const SystemRoleValues: SystemRole[] = [0, 1, 2];
 
@@ -171,7 +171,7 @@ export interface CalendarEvent {
   updatedAt: string;
 }
 
-/** A task flattened for the calendar/backlog views — carries its project so the global view can show/color it. */
+/** A task flattened for the calendar/backlog views. Carries its project so the global view can show/color it. */
 export interface CalendarTask {
   id: string;
   projectId: string;
