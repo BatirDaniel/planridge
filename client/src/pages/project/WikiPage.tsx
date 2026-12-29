@@ -36,6 +36,8 @@ export function WikiPage() {
   const [historyOpen, setHistoryOpen] = React.useState(false);
   const [previewVersionId, setPreviewVersionId] = React.useState<string | null>(null);
 
+  const [editorRevision, setEditorRevision] = React.useState(0);
+
   const contentRef = React.useRef('');
   const titleRef = React.useRef('');
   const pageIdRef = React.useRef<string | null>(null);
@@ -97,7 +99,7 @@ export function WikiPage() {
       pageIdRef.current = selected.id;
       setSaveStatus('idle');
     }
-  }, [selectedId]);
+  }, [selected?.id]);
 
   React.useEffect(() => {
     setHistoryOpen(false);
@@ -163,7 +165,10 @@ export function WikiPage() {
       setCreateDialog(null);
       setNewTitle('');
       if (node.parentId) setExpanded((prev) => new Set(prev).add(node.parentId!));
-      if (node.nodeType === 1) setSelectedId(node.id);
+      if (node.nodeType === 1) {
+        flushAutosave();
+        setSelectedId(node.id);
+      }
     },
   });
 
@@ -186,6 +191,11 @@ export function WikiPage() {
   const restoreMutation = useMutation({
     mutationFn: (versionId: string) => wikiApi.restoreVersion(projectId!, selected!.id, versionId),
     onSuccess: (page) => {
+      // The editor only reads its content when it mounts, so put the restored text in the cache and remount it.
+      queryClient.setQueryData<typeof pages>(['wiki', projectId], (old) =>
+        old?.map((p) => (p.id === page.id ? { ...p, title: page.title, content: page.content } : p))
+      );
+      setEditorRevision((r) => r + 1);
       queryClient.invalidateQueries({ queryKey: ['wiki', projectId] });
       queryClient.invalidateQueries({ queryKey: ['wiki-versions', projectId, selectedId] });
       setTitle(page.title);
@@ -318,7 +328,7 @@ export function WikiPage() {
 
               <div className="border-t" />
 
-              <WikiEditor key={selected.id} content={selected.content} editable={canEdit} onChange={onEditorChange} />
+              <WikiEditor key={`${selected.id}:${editorRevision}`} content={selected.content} editable={canEdit} onChange={onEditorChange} />
             </div>
           )}
         </div>

@@ -68,7 +68,7 @@ export function NotificationsPage() {
             </TableHeader>
             <TableBody>
               {NotificationTypesList.map((type) => {
-                const channels = prefs.types[type] ?? { inApp: false, email: false, push: false };
+                const channels = prefs.types[type] ?? { inApp: true, email: false, push: false };
                 return (
                   <TableRow key={type}>
                     <TableCell className="font-medium">{t(`notifications.${type}`)}</TableCell>

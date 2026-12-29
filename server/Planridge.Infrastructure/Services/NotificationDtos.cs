@@ -12,13 +12,12 @@ public record NotificationPreferencesDto(
 public static class NotificationTypes
 {
     public static readonly string[] All =
-    {
-        "taskAssigned", "taskDueSoon", "taskOverdue", "mentioned", "newComment", "projectUpdate",
-        "taskStatusChanged", "priorityChanged", "milestoneReached", "projectMemberChanges",
-        "invitations", "systemNotifications", "eventInvitation", "eventUpdated"
-    };
+    [
+        "taskAssigned", "taskStatusChanged", "mentioned", "newComment",
+        "projectMemberChanges", "eventInvitation", "eventUpdated"
+    ];
 
     public static NotificationPreferencesDto Default() => new(
-        All.ToDictionary(t => t, t => new NotificationChannels(true, t is "invitations" or "systemNotifications", false)),
+        All.ToDictionary(t => t, t => new NotificationChannels(true, false, false)),
         "none", false, null, null);
 }

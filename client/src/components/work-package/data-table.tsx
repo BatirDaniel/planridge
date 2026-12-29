@@ -69,7 +69,7 @@ export function WorkPackageDataTable({ projectIdentifier, items, onSelect }: Pro
         minSize: 120,
         cell: ({ row }) =>
           row.original.assignees.length > 0 ? (
-            <div className="flex items-center -space-x-1.5">
+            <div className="flex items-center -space-x-1">
               {row.original.assignees.slice(0, 3).map((a) => (
                 <Avatar key={a.id} className="ring-background size-6 ring-2" title={a.fullName}>
                   <AvatarFallback style={{ backgroundColor: a.avatarColor }}>{initials(a.fullName)}</AvatarFallback>

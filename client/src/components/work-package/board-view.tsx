@@ -320,7 +320,7 @@ function Card({ item, projectIdentifier, dragging }: { item: WorkPackage; projec
       <div className="flex items-center justify-between">
         <PriorityBadge priority={item.priority} />
         {item.assignees.length > 0 ? (
-          <div className="flex -space-x-1.5">
+          <div className="flex -space-x-1">
             {item.assignees.slice(0, 3).map((a) => (
               <Avatar key={a.id} className="ring-card size-6 ring-2" title={a.fullName}>
                 <AvatarFallback style={{ backgroundColor: a.avatarColor }}>{initials(a.fullName)}</AvatarFallback>
