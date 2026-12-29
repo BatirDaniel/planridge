@@ -385,7 +385,10 @@ export function WikiPage() {
                 </p>
               </div>
               <ScrollArea className="min-h-0 flex-1 rounded-md border">
-                <div className="wiki-prose p-3" dangerouslySetInnerHTML={{ __html: previewVersion.content }} />
+                {/* Rendered by the editor, which drops scripts and event handlers; stored HTML is not trusted. */}
+                <div className="p-3">
+                  <WikiEditor key={previewVersion.id} content={previewVersion.content} editable={false} onChange={() => {}} />
+                </div>
               </ScrollArea>
               <Button type="button" onClick={() => restoreMutation.mutate(previewVersion.id)} disabled={restoreMutation.isPending}>
                 <RotateCcw />
