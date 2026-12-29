@@ -17,6 +17,7 @@ import {
   Users,
 } from 'lucide-react';
 
+import { authApi } from '@/api/auth';
 import { projectsApi } from '@/api/projects';
 import { useAuthStore } from '@/store/auth';
 import { initials } from '@/lib/ui';
@@ -66,9 +67,11 @@ export function AppSidebar({
     { to: 'members', label: t('nav.team'), icon: Users },
   ];
 
-  function onLogout() {
+  async function onLogout() {
+    await authApi.logout().catch(() => {});
     logout();
-    navigate('/login');
+    // A full page load also drops cached data and live connections that belong to this user.
+    window.location.assign('/login');
   }
 
   return (

@@ -26,13 +26,13 @@ public class UploadsController : ControllerBase
     public async Task<ActionResult<object>> UploadImage(IFormFile file)
     {
         if (file == null || file.Length == 0)
-            return BadRequest(new { message = "Niciun fișier trimis." });
+            return BadRequest(new { message = "No file was sent." });
         if (file.Length > MaxFileSizeBytes)
-            return BadRequest(new { message = "Fișierul depășește dimensiunea maximă de 8MB." });
+            return BadRequest(new { message = "The file is larger than the 8 MB limit." });
 
         var ext = Path.GetExtension(file.FileName);
         if (string.IsNullOrEmpty(ext) || !AllowedExtensions.Contains(ext))
-            return BadRequest(new { message = "Tip de fișier nepermis. Sunt acceptate doar imagini." });
+            return BadRequest(new { message = "Only PNG, JPEG, GIF and WebP images are accepted." });
 
         var webRoot = _env.WebRootPath ?? Path.Combine(_env.ContentRootPath, "wwwroot");
         var uploadsDir = Path.Combine(webRoot, "uploads");

@@ -60,8 +60,8 @@ public class CalendarEventsController : ControllerBase
     public async Task<ActionResult<List<CalendarEventDto>>> GetAll(Guid projectId, [FromQuery] DateTime from, [FromQuery] DateTime to)
     {
         if (!await IsMember(projectId)) return Forbid();
-        if (to <= from) return BadRequest(new { message = "Intervalul de timp este invalid." });
-        if ((to - from).TotalDays > 366) return BadRequest(new { message = "Intervalul solicitat este prea mare." });
+        if (to <= from) return BadRequest(new { message = "The time range is invalid." });
+        if ((to - from).TotalDays > 366) return BadRequest(new { message = "The requested range is too long." });
 
         var fromUtc = ToUtc(from);
         var toUtc = ToUtc(to);
@@ -92,10 +92,10 @@ public class CalendarEventsController : ControllerBase
     public async Task<ActionResult<CalendarEventDto>> Create(Guid projectId, CreateCalendarEventDto dto)
     {
         if (!await CanEdit(projectId)) return Forbid();
-        if (string.IsNullOrWhiteSpace(dto.Title)) return BadRequest(new { message = "Titlul este obligatoriu." });
+        if (string.IsNullOrWhiteSpace(dto.Title)) return BadRequest(new { message = "Title is required." });
 
         var (startsAt, endsAt) = NormalizeRange(dto.IsAllDay, dto.StartsAt, dto.EndsAt);
-        if (endsAt <= startsAt) return BadRequest(new { message = "Ora de sfârșit trebuie să fie după ora de început." });
+        if (endsAt <= startsAt) return BadRequest(new { message = "The end time must be after the start time." });
 
         Guid? workPackageId = dto.WorkPackageId;
         if (workPackageId != null && !await _db.WorkPackages.AnyAsync(w => w.Id == workPackageId && w.ProjectId == projectId))
@@ -134,7 +134,7 @@ public class CalendarEventsController : ControllerBase
         {
             await _notifications.NotifyManyAsync(
                 attendeeIds, userId, "eventInvitation",
-                $"{ev.CreatedBy?.FullName} te-a invitat la „{ev.Title}”",
+                $"{ev.CreatedBy?.FullName} invited you to \"{ev.Title}\"",
                 ev.IsAllDay ? null : $"{ev.StartsAt:dd MMM, HH:mm}", projectId, ev.WorkPackageId);
         }
 
@@ -145,7 +145,7 @@ public class CalendarEventsController : ControllerBase
     public async Task<ActionResult<CalendarEventDto>> Update(Guid projectId, Guid id, UpdateCalendarEventDto dto)
     {
         if (!await CanEdit(projectId)) return Forbid();
-        if (string.IsNullOrWhiteSpace(dto.Title)) return BadRequest(new { message = "Titlul este obligatoriu." });
+        if (string.IsNullOrWhiteSpace(dto.Title)) return BadRequest(new { message = "Title is required." });
 
         var ev = await _db.CalendarEvents
             .Include(e => e.Attendees)
@@ -154,7 +154,7 @@ public class CalendarEventsController : ControllerBase
         if (!await CanMutate(projectId, ev)) return Forbid();
 
         var (startsAt, endsAt) = NormalizeRange(dto.IsAllDay, dto.StartsAt, dto.EndsAt);
-        if (endsAt <= startsAt) return BadRequest(new { message = "Ora de sfârșit trebuie să fie după ora de început." });
+        if (endsAt <= startsAt) return BadRequest(new { message = "The end time must be after the start time." });
 
         var timeChanged = ev.StartsAt != startsAt || ev.EndsAt != endsAt;
         var previousAttendeeIds = ev.Attendees.Select(a => a.UserId).ToHashSet();
@@ -195,7 +195,7 @@ public class CalendarEventsController : ControllerBase
         {
             await _notifications.NotifyManyAsync(
                 newAttendeeIds, userId, "eventInvitation",
-                $"{ev.CreatedBy?.FullName} te-a invitat la „{ev.Title}”",
+                $"{ev.CreatedBy?.FullName} invited you to \"{ev.Title}\"",
                 ev.IsAllDay ? null : $"{ev.StartsAt:dd MMM, HH:mm}", projectId, ev.WorkPackageId);
         }
         if (timeChanged)
@@ -203,7 +203,7 @@ public class CalendarEventsController : ControllerBase
             var others = attendeeIds.Where(a => previousAttendeeIds.Contains(a));
             await _notifications.NotifyManyAsync(
                 others, userId, "eventUpdated",
-                $"Întâlnirea „{ev.Title}” a fost reprogramată",
+                $"\"{ev.Title}\" was rescheduled",
                 ev.IsAllDay ? null : $"{ev.StartsAt:dd MMM, HH:mm}", projectId, ev.WorkPackageId);
         }
 
@@ -222,7 +222,7 @@ public class CalendarEventsController : ControllerBase
         if (!await CanMutate(projectId, ev)) return Forbid();
 
         var (startsAt, endsAt) = NormalizeRange(ev.IsAllDay, dto.StartsAt, dto.EndsAt);
-        if (endsAt <= startsAt) return BadRequest(new { message = "Ora de sfârșit trebuie să fie după ora de început." });
+        if (endsAt <= startsAt) return BadRequest(new { message = "The end time must be after the start time." });
 
         ev.StartsAt = startsAt;
         ev.EndsAt = endsAt;
@@ -234,7 +234,7 @@ public class CalendarEventsController : ControllerBase
         {
             await _notifications.NotifyManyAsync(
                 attendeeIds, this.GetUserId(), "eventUpdated",
-                $"Întâlnirea „{ev.Title}” a fost reprogramată",
+                $"\"{ev.Title}\" was rescheduled",
                 ev.IsAllDay ? null : $"{ev.StartsAt:dd MMM, HH:mm}", projectId, ev.WorkPackageId);
         }
 
@@ -256,7 +256,7 @@ public class CalendarEventsController : ControllerBase
         await _db.SaveChangesAsync();
 
         if (recipients.Count > 0)
-            await _notifications.NotifyManyAsync(recipients, this.GetUserId(), "eventUpdated", $"Întâlnirea „{title}” a fost anulată", null, projectId);
+            await _notifications.NotifyManyAsync(recipients, this.GetUserId(), "eventUpdated", $"\"{title}\" was cancelled", null, projectId);
 
         return NoContent();
     }

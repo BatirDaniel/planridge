@@ -35,8 +35,8 @@ public class CalendarController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<CalendarFeedDto>> GetFeed([FromQuery] DateTime from, [FromQuery] DateTime to, [FromQuery] string? projectIds)
     {
-        if (to <= from) return BadRequest(new { message = "Intervalul de timp este invalid." });
-        if ((to - from).TotalDays > 366) return BadRequest(new { message = "Intervalul solicitat este prea mare." });
+        if (to <= from) return BadRequest(new { message = "The time range is invalid." });
+        if ((to - from).TotalDays > 366) return BadRequest(new { message = "The requested range is too long." });
 
         var userId = this.GetUserId();
         var fromUtc = ToUtc(from);

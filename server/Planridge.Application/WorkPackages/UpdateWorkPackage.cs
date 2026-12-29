@@ -20,11 +20,16 @@ public class UpdateWorkPackage
     }
 
     /// <exception cref="NotFoundException">No such work package in this project.</exception>
+    /// <exception cref="ValidationException">The subject is empty or the parent is invalid.</exception>
     public async Task<WorkPackageDto> Handle(Guid projectId, Guid id, Guid actorId, UpdateWorkPackageDto dto)
     {
         var wp = await _db.WorkPackages.Include(w => w.Author).Include(w => w.Assignees).Include(w => w.Parent).Include(w => w.TimeEntries)
             .FirstOrDefaultAsync(w => w.Id == id && w.ProjectId == projectId)
             ?? throw new NotFoundException();
+
+        if (string.IsNullOrWhiteSpace(dto.Subject))
+            throw new ValidationException("Title is required.");
+        await WorkPackageMapper.EnsureValidParentAsync(_db, projectId, id, dto.ParentId);
 
         var previousAssigneeIds = wp.Assignees.Select(a => a.UserId).ToHashSet();
         var previousParentId = wp.ParentId;
@@ -59,14 +64,14 @@ public class UpdateWorkPackage
         {
             await _notifications.NotifyManyAsync(
                 newAssigneeIds, actorId, "taskAssigned",
-                $"{actor?.FullName} ți-a atribuit o sarcină",
+                $"{actor?.FullName} assigned you a task",
                 wp.Subject, projectId, wp.Id);
         }
         if (previousStatus != wp.Status)
         {
             await _notifications.NotifyManyAsync(
-                wp.Assignees.Select(a => a.UserId), actorId, "taskStatusChanged",
-                $"{actor?.FullName} a schimbat starea sarcinii",
+                wp.Assignees.Select(a => a.UserId).ToList(), actorId, "taskStatusChanged",
+                $"{actor?.FullName} changed the status of a task",
                 $"{wp.Subject}: {previousStatus} → {wp.Status}", projectId, wp.Id);
         }
 

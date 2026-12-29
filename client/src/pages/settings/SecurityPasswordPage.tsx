@@ -41,7 +41,7 @@ export function SecurityPasswordPage() {
 
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (newPassword.length < 6) {
+    if (newPassword.length < 8) {
       toast.error(t('security.passwordTooShort'));
       return;
     }

@@ -102,6 +102,10 @@ public class WorkPackagesController : ControllerBase
         {
             return NotFound();
         }
+        catch (ValidationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
     }
 
     [HttpPatch("{id:guid}/move")]
@@ -171,7 +175,7 @@ public class WorkPackagesController : ControllerBase
     public async Task<ActionResult<List<CommentDto>>> GetComments(Guid projectId, Guid id)
     {
         if (!await IsMember(projectId)) return Forbid();
-        return Ok(await _queries.GetComments(id));
+        return Ok(await _queries.GetComments(projectId, id));
     }
 
     [HttpPost("{id:guid}/comments")]
@@ -182,6 +186,10 @@ public class WorkPackagesController : ControllerBase
         try
         {
             return Ok(await _addComment.Handle(projectId, id, this.GetUserId(), dto));
+        }
+        catch (NotFoundException)
+        {
+            return NotFound();
         }
         catch (ValidationException ex)
         {
@@ -194,7 +202,7 @@ public class WorkPackagesController : ControllerBase
     public async Task<ActionResult<List<TimeEntryDto>>> GetTimeEntries(Guid projectId, Guid id)
     {
         if (!await IsMember(projectId)) return Forbid();
-        return Ok(await _queries.GetTimeEntries(id));
+        return Ok(await _queries.GetTimeEntries(projectId, id));
     }
 
     [HttpPost("{id:guid}/time-entries")]
@@ -204,7 +212,11 @@ public class WorkPackagesController : ControllerBase
 
         try
         {
-            return Ok(await _addTimeEntry.Handle(id, this.GetUserId(), dto));
+            return Ok(await _addTimeEntry.Handle(projectId, id, this.GetUserId(), dto));
+        }
+        catch (NotFoundException)
+        {
+            return NotFound();
         }
         catch (ValidationException ex)
         {

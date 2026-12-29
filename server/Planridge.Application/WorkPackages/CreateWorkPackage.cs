@@ -24,7 +24,9 @@ public class CreateWorkPackage
     public async Task<WorkPackageDto> Handle(Guid projectId, Guid authorId, CreateWorkPackageDto dto)
     {
         if (string.IsNullOrWhiteSpace(dto.Subject))
-            throw new ValidationException("Titlul este obligatoriu.");
+            throw new ValidationException("Title is required.");
+
+        await WorkPackageMapper.EnsureValidParentAsync(_db, projectId, null, dto.ParentId);
 
         var maxPos = await _db.WorkPackages.Where(w => w.ProjectId == projectId && w.Status == dto.Status)
             .Select(w => (double?)w.Position).MaxAsync() ?? 0;
@@ -57,11 +59,11 @@ public class CreateWorkPackage
         await _db.Entry(wp).Collection(w => w.Assignees).Query().Include(a => a.User).LoadAsync();
         if (wp.ParentId != null) await _db.Entry(wp).Reference(w => w.Parent).LoadAsync();
 
-        if (dto.AssigneeIds is { Count: > 0 })
+        if (wp.Assignees.Count > 0)
         {
             await _notifications.NotifyManyAsync(
-                dto.AssigneeIds, wp.AuthorId, "taskAssigned",
-                $"{wp.Author?.FullName} ți-a atribuit o sarcină",
+                wp.Assignees.Select(a => a.UserId).ToList(), wp.AuthorId, "taskAssigned",
+                $"{wp.Author?.FullName} assigned you a task",
                 wp.Subject, projectId, wp.Id);
         }
 

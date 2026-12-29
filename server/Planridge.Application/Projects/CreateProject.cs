@@ -18,11 +18,11 @@ public class CreateProject
     public async Task<ProjectDto> Handle(Guid creatorId, CreateProjectDto dto)
     {
         if (string.IsNullOrWhiteSpace(dto.Name) || string.IsNullOrWhiteSpace(dto.Identifier))
-            throw new ValidationException("Numele și identificatorul sunt obligatorii.");
+            throw new ValidationException("Name and identifier are required.");
 
         var slug = dto.Identifier.Trim().ToLowerInvariant().Replace(" ", "-");
         if (await _db.Projects.AnyAsync(p => p.Identifier == slug))
-            throw new ValidationException("Există deja un proiect cu acest identificator.");
+            throw new ValidationException("A project with this identifier already exists.");
 
         var project = new Project
         {

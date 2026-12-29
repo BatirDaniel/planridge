@@ -30,11 +30,14 @@ public class AddProjectMember
         if (actorRole < ProjectRole.Admin && role >= ProjectRole.Admin)
             role = ProjectRole.Member;
 
+        if (actorRole < ProjectRole.Owner && role == ProjectRole.Owner)
+            throw new ValidationException("Only an owner can add another owner.");
+
         var user = await _db.Users.FirstOrDefaultAsync(u => u.Email == dto.Email)
-            ?? throw new NotFoundException("Nu există niciun utilizator cu acest email.");
+            ?? throw new NotFoundException("No user has this email address.");
 
         if (await _db.ProjectMembers.AnyAsync(m => m.ProjectId == projectId && m.UserId == user.Id))
-            throw new ValidationException("Utilizatorul este deja membru al proiectului.");
+            throw new ValidationException("This user is already a member of the project.");
 
         var member = new ProjectMember { ProjectId = projectId, UserId = user.Id, Role = role };
         _db.ProjectMembers.Add(member);
@@ -44,7 +47,7 @@ public class AddProjectMember
         var actor = await _db.Users.FindAsync(actorId);
         await _notifications.NotifyAsync(
             user.Id, actorId, "projectMemberChanges",
-            $"{actor?.FullName} te-a adăugat în proiectul {project.Name}",
+            $"{actor?.FullName} added you to {project.Name}",
             null, projectId);
 
         return new ProjectMemberDto(member.Id, user.Id, user.FullName, user.Email!, user.AvatarColor, member.Role);
