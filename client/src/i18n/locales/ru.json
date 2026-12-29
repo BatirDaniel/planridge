@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "CEDPlan",
+    "name": "Planridge",
     "tagline": "Управление проектами"
   },
   "common": {
@@ -79,7 +79,7 @@
   },
   "dashboard": {
     "title": "Проекты",
-    "subtitle": "Управляйте задачами, командами и прогрессом в CEDPlan.",
+    "subtitle": "Управляйте задачами, командами и прогрессом в Planridge.",
     "newProject": "Новый проект",
     "loading": "Загрузка...",
     "noProjects": "У вас пока нет проектов.",
@@ -353,7 +353,7 @@
   },
   "preferences": {
     "title": "Настройки интерфейса",
-    "desc": "Настройте работу CEDPlan под себя.",
+    "desc": "Настройте работу Planridge под себя.",
     "generalTitle": "Общее",
     "language": "Язык",
     "timezone": "Часовой пояс",
@@ -458,7 +458,7 @@
     "calendarDesc": "Подключите и синхронизируйте календарь, чтобы показывать события в хронологии проектов и определять занятые периоды."
   },
   "privacy": {
-    "activityDesc": "Сводка вашей недавней активности в CEDPlan.",
+    "activityDesc": "Сводка вашей недавней активности в Planridge.",
     "activityProjectsJoined": "Проекты, к которым вы присоединились",
     "activityTasksCreated": "Создано задач",
     "activityTasksCompleted": "Завершено задач",

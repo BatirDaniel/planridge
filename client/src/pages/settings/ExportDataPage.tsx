@@ -18,7 +18,7 @@ export function ExportDataPage() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `cedplan-export-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `planridge-export-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();

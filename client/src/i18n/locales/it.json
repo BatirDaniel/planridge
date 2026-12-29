@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "CEDPlan",
+    "name": "Planridge",
     "tagline": "Gestione progetti"
   },
   "common": {
@@ -79,7 +79,7 @@
   },
   "dashboard": {
     "title": "Progetti",
-    "subtitle": "Gestisci attività, team e avanzamento in CEDPlan.",
+    "subtitle": "Gestisci attività, team e avanzamento in Planridge.",
     "newProject": "Nuovo progetto",
     "loading": "Caricamento...",
     "noProjects": "Non hai ancora nessun progetto.",
@@ -349,7 +349,7 @@
   },
   "preferences": {
     "title": "Preferenze",
-    "desc": "Personalizza il comportamento di CEDPlan per te.",
+    "desc": "Personalizza il comportamento di Planridge per te.",
     "generalTitle": "Generale",
     "language": "Lingua",
     "timezone": "Fuso orario",
@@ -454,7 +454,7 @@
     "calendarDesc": "Collega e sincronizza il tuo calendario per mostrare gli eventi nelle timeline dei progetti e rilevare i periodi occupati."
   },
   "privacy": {
-    "activityDesc": "Un riepilogo della tua attività recente in CEDPlan.",
+    "activityDesc": "Un riepilogo della tua attività recente in Planridge.",
     "activityProjectsJoined": "Progetti a cui hai aderito",
     "activityTasksCreated": "Attività create",
     "activityTasksCompleted": "Attività completate",

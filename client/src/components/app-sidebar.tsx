@@ -80,7 +80,7 @@ export function AppSidebar({
               <NavLink to="/">
                 <Logo size={22} showText={false} />
                 <span className="font-semibold tracking-tight group-data-[collapsible=icon]:hidden">
-                  CED<span className="text-primary">Plan</span>
+                  Planridge
                 </span>
               </NavLink>
             </SidebarMenuButton>

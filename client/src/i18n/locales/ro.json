@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "CEDPlan",
+    "name": "Planridge",
     "tagline": "Management de proiecte"
   },
   "common": {
@@ -79,7 +79,7 @@
   },
   "dashboard": {
     "title": "Proiecte",
-    "subtitle": "Gestionează sarcinile, echipele și progresul din CEDPlan.",
+    "subtitle": "Gestionează sarcinile, echipele și progresul din Planridge.",
     "newProject": "Proiect nou",
     "loading": "Se încarcă...",
     "noProjects": "Nu ai încă niciun proiect.",
@@ -351,7 +351,7 @@
   },
   "preferences": {
     "title": "Preferințe",
-    "desc": "Personalizează modul în care funcționează CEDPlan pentru tine.",
+    "desc": "Personalizează modul în care funcționează Planridge pentru tine.",
     "generalTitle": "General",
     "language": "Limbă",
     "timezone": "Fus orar",
@@ -456,7 +456,7 @@
     "calendarDesc": "Conectează și sincronizează calendarul pentru a afișa evenimente în cronologia proiectelor și a detecta perioadele ocupate."
   },
   "privacy": {
-    "activityDesc": "Un rezumat al activității tale recente în CEDPlan.",
+    "activityDesc": "Un rezumat al activității tale recente în Planridge.",
     "activityProjectsJoined": "Proiecte alăturate",
     "activityTasksCreated": "Sarcini create",
     "activityTasksCompleted": "Sarcini finalizate",

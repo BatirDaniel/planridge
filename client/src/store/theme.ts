@@ -19,13 +19,13 @@ interface ThemeState {
   setTheme: (theme: Theme) => void;
 }
 
-const stored = (localStorage.getItem('cedplan_theme') as Theme | null) ?? 'system';
+const stored = (localStorage.getItem('planridge_theme') as Theme | null) ?? 'system';
 applyTheme(stored);
 
 export const useThemeStore = create<ThemeState>((set) => ({
   theme: stored,
   setTheme: (theme) => {
-    localStorage.setItem('cedplan_theme', theme);
+    localStorage.setItem('planridge_theme', theme);
     applyTheme(theme);
     set({ theme });
   },

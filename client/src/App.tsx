@@ -35,7 +35,7 @@ function RequireAuth({ children }: { children: React.ReactNode }) {
 
 function App() {
   useEffect(() => {
-    document.title = 'CEDPlan';
+    document.title = 'Planridge';
   }, []);
 
   return (
