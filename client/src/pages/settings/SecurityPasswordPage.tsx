@@ -60,7 +60,7 @@ export function SecurityPasswordPage() {
       </div>
 
       <Card>
-        <CardContent className="pt-6">
+        <CardContent className="pt-5">
           <form onSubmit={onSubmit} className="space-y-4">
             <div className="space-y-1.5">
               <Label htmlFor="currentPassword">{t('security.currentPassword')}</Label>
@@ -94,7 +94,7 @@ export function SecurityPasswordPage() {
       </Card>
 
       <Card>
-        <CardContent className="pt-6">
+        <CardContent className="pt-5">
           <h3 className="text-sm font-semibold mb-1">{t('security.mfaTitle')}</h3>
           <p className="text-muted-foreground text-sm mb-3">{t('security.mfaDesc')}</p>
           <Button variant="outline" disabled>

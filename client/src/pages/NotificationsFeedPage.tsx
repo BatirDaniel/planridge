@@ -4,11 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { Bell, CheckCheck } from 'lucide-react';
 
 import { notificationsApi, type AppNotification } from '@/api/notifications';
+import { PageHeader } from '@/components/page-header';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
-import { SidebarTrigger } from '@/components/ui/sidebar';
-import { ThemeToggle } from '@/components/theme-toggle';
 import { cn } from '@/lib/utils';
 import { initials } from '@/lib/ui';
 
@@ -49,20 +47,14 @@ export function NotificationsFeedPage() {
 
   return (
     <div className="flex h-full flex-col">
-      <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
-        <SidebarTrigger />
-        <Separator orientation="vertical" className="h-4" />
-        <h1 className="text-sm font-medium">{t('notificationsBell.title')}</h1>
-        <div className="ml-auto flex items-center gap-1">
-          {unreadCount > 0 && (
-            <Button variant="ghost" size="sm" className="h-7 gap-1.5 px-2 text-xs" onClick={handleMarkAllRead}>
-              <CheckCheck className="size-3.5" />
-              {t('notificationsBell.markAllRead')}
-            </Button>
-          )}
-          <ThemeToggle />
-        </div>
-      </header>
+      <PageHeader title={t('notificationsBell.title')}>
+        {unreadCount > 0 && (
+          <Button variant="ghost" size="sm" onClick={handleMarkAllRead}>
+            <CheckCheck />
+            {t('notificationsBell.markAllRead')}
+          </Button>
+        )}
+      </PageHeader>
 
       <div className="flex-1 min-h-0 overflow-y-auto p-4 md:p-6">
         <div className="mx-auto max-w-2xl">
@@ -92,7 +84,7 @@ export function NotificationsFeedPage() {
                 </Avatar>
                 <div className="min-w-0 flex-1">
                   <p className="flex items-center gap-1.5 text-sm font-medium">
-                    {!n.isRead && <span className="size-1.5 shrink-0 rounded-full bg-primary" />}
+                    {!n.isRead && <span className="size-1.5 shrink-0 rounded-full bg-brand" />}
                     {n.title}
                   </p>
                   {n.body && <p className="text-muted-foreground text-sm">{n.body}</p>}

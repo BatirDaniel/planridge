@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { parseISO, startOfDay } from 'date-fns';
 import { useTranslation } from 'react-i18next';
 
 import { statusMeta } from '@/lib/ui';
@@ -28,8 +29,8 @@ export function GanttView({ items, onSelect }: Props) {
 
   const { rangeStart, totalDays } = React.useMemo(() => {
     if (scheduled.length === 0) return { rangeStart: new Date(), totalDays: 30 };
-    const starts = scheduled.map((w) => new Date(w.startDate ?? w.dueDate!));
-    const ends = scheduled.map((w) => new Date(w.dueDate ?? w.startDate!));
+    const starts = scheduled.map((w) => parseISO(w.startDate ?? w.dueDate!));
+    const ends = scheduled.map((w) => parseISO(w.dueDate ?? w.startDate!));
     const min = new Date(Math.min(...starts.map((d) => d.getTime())));
     const max = new Date(Math.max(...ends.map((d) => d.getTime())));
     const start = addDays(min, -2);
@@ -38,7 +39,7 @@ export function GanttView({ items, onSelect }: Props) {
   }, [scheduled]);
 
   const dayWidth = 30;
-  const today = new Date();
+  const today = startOfDay(new Date());
   const todayOffset = dayDiff(rangeStart, today);
   const days = Array.from({ length: totalDays }, (_, i) => addDays(rangeStart, i));
 
@@ -70,8 +71,8 @@ export function GanttView({ items, onSelect }: Props) {
         </div>
 
         {scheduled.map((w) => {
-          const start = new Date(w.startDate ?? w.dueDate!);
-          const end = new Date(w.dueDate ?? w.startDate!);
+          const start = parseISO(w.startDate ?? w.dueDate!);
+          const end = parseISO(w.dueDate ?? w.startDate!);
           const offset = Math.max(dayDiff(rangeStart, start), 0);
           const duration = Math.max(dayDiff(start, end) + 1, 1);
 
@@ -80,7 +81,7 @@ export function GanttView({ items, onSelect }: Props) {
               <div className="w-52 shrink-0 px-3 py-2 text-sm truncate border-r">{w.subject}</div>
               <div className="relative" style={{ width: totalDays * dayWidth, height: 36 }}>
                 {todayOffset >= 0 && todayOffset < totalDays && (
-                  <div className="absolute top-0 bottom-0 w-px bg-destructive/60 z-10" style={{ left: todayOffset * dayWidth }} />
+                  <div className="absolute top-0 bottom-0 w-px bg-destructive/60 z-10" style={{ left: (todayOffset + 0.5) * dayWidth }} />
                 )}
                 <button
                   onClick={() => onSelect(w)}

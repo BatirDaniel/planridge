@@ -105,7 +105,7 @@ export function MembersPage() {
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 text-sm">
-            <UserPlus className="text-primary size-4" />
+            <UserPlus className="text-muted-foreground size-4" />
             {t('members.addMember')}
           </CardTitle>
         </CardHeader>

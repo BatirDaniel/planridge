@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { BookOpen, FilePlus, FolderPlus, History, RotateCcw } from 'lucide-react';
@@ -79,6 +79,15 @@ export function WikiPage() {
     const node = pages?.find((p) => p.id === id);
     if (node) expandAncestors(node);
   }
+
+  // Opens the page named in ?page= (used by quick search) once the list has loaded.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const linkedPageId = searchParams.get('page');
+  React.useEffect(() => {
+    if (!linkedPageId || !pages) return;
+    if (pages.some((p) => p.id === linkedPageId)) selectPage(linkedPageId);
+    setSearchParams({}, { replace: true });
+  }, [linkedPageId, pages]);
 
   React.useEffect(() => {
     if (selected) {

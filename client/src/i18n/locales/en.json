@@ -49,7 +49,8 @@
     "haveAccount": "Already have an account?",
     "signIn": "Sign in",
     "loginFailed": "Sign in failed.",
-    "registerFailed": "Registration failed."
+    "registerFailed": "Registration failed.",
+    "pitch": "See what is late, what is next and who is on it, without asking around."
   },
   "nav": {
     "projects": "Projects",
@@ -66,12 +67,14 @@
     "time": "Time",
     "team": "Team",
     "notifications": "Notifications",
-    "calendar": "Calendar"
+    "calendar": "Calendar",
+    "overview": "Overview",
+    "projectSettings": "Project settings"
   },
   "command": {
     "title": "Quick command",
     "description": "Navigate or create",
-    "placeholder": "Search a project or an action...",
+    "placeholder": "Search tasks, pages and projects...",
     "actions": "Actions",
     "allProjects": "All projects",
     "newProject": "New project",
@@ -85,7 +88,9 @@
     "noProjects": "You don't have any projects yet.",
     "createFirst": "Create your first project",
     "activeOf": "{{count}} active / {{total}}",
-    "archived": "Archived"
+    "archived": "Archived",
+    "searchPlaceholder": "Search projects...",
+    "closedOf": "{{closed}} of {{total}} closed"
   },
   "project": {
     "newProject": "New project",
@@ -378,7 +383,7 @@
   },
   "notifications": {
     "title": "Notifications",
-    "desc": "Choose which events notify you, and how.",
+    "desc": "Choose which events notify you.",
     "type": "Event",
     "inApp": "In-app",
     "email": "Email",
@@ -566,5 +571,41 @@
     "responseAccepted": "Accepted",
     "responseDeclined": "Declined",
     "responseTentative": "Tentative"
+  },
+  "overview": {
+    "greeting": "Hello, {{name}}",
+    "subtitle": "Your work across all projects.",
+    "openTasks": "Open tasks",
+    "overdue": "Overdue",
+    "dueThisWeek": "Due in the next 7 days",
+    "hoursThisWeek": "Hours logged in 7 days",
+    "nextTasks": "Up next",
+    "noTasks": "Nothing is assigned to you right now.",
+    "upcomingEvents": "Next 7 days",
+    "noEvents": "No events in the next 7 days.",
+    "byStatus": "My tasks by status",
+    "today": "Today",
+    "tomorrow": "Tomorrow"
+  },
+  "projectSettings": {
+    "details": "Details",
+    "adminsOnly": "Only project admins can change these settings.",
+    "archiveTitle": "Archive project",
+    "restoreTitle": "Restore project",
+    "archiveDesc": "Archived projects keep all their data and move to the end of the project list.",
+    "deleteTitle": "Delete project",
+    "deleteDesc": "Deletes the project with all its tasks, comments, logged time, events and wiki pages. This cannot be undone.",
+    "deleteConfirm": "Type \"{{name}}\" to delete this project and everything in it.",
+    "deletedToast": "Project \"{{name}}\" was deleted"
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The address may be wrong, or the page was removed.",
+    "goToOverview": "Go to overview",
+    "crashTitle": "This page stopped working",
+    "crashBody": "Reload to continue. Saved changes are not affected.",
+    "reload": "Reload",
+    "loadFailed": "Could not load your work. Check the connection and try again.",
+    "retry": "Try again"
   }
 }

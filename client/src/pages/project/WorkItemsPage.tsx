@@ -109,13 +109,13 @@ export function WorkItemsPage() {
   return (
     <div className="flex flex-col h-full">
       <div className="flex flex-wrap items-center gap-2 border-b p-3">
-        <div className="relative">
+        <div className="relative w-full sm:w-56">
           <Search className="text-muted-foreground absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5" />
           <Input
             value={q}
             onChange={(e) => setQ(e.target.value || null)}
             placeholder={t('workPackage.searchPlaceholder')}
-            className="h-8 w-56 pl-8"
+            className="h-8 w-full pl-8"
           />
         </div>
         <MultiSelect
@@ -155,11 +155,11 @@ export function WorkItemsPage() {
 
         <Button size="sm" variant="outline" onClick={() => setExporting(true)}>
           <Download />
-          {t('export.title')}
+          <span className="max-sm:sr-only">{t('export.title')}</span>
         </Button>
 
         {canEdit && (
-          <Button size="sm" onClick={() => openCreate()}>
+          <Button size="sm" className="max-sm:flex-1" onClick={() => openCreate()}>
             <Plus />
             {t('workPackage.newTask')}
           </Button>

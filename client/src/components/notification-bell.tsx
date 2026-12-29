@@ -96,7 +96,7 @@ export function NotificationBell() {
                   )}
                 >
                   <span className="flex items-center gap-1.5 font-medium">
-                    {!n.isRead && <span className="size-1.5 shrink-0 rounded-full bg-primary" />}
+                    {!n.isRead && <span className="size-1.5 shrink-0 rounded-full bg-brand" />}
                     {n.title}
                   </span>
                   {n.body && <span className="text-xs text-muted-foreground line-clamp-2">{n.body}</span>}

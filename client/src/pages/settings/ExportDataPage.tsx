@@ -36,7 +36,7 @@ export function ExportDataPage() {
       </div>
 
       <Card>
-        <CardContent className="pt-6">
+        <CardContent className="pt-5">
           <Button onClick={() => exportMutation.mutate()} disabled={exportMutation.isPending}>
             <Download />
             {exportMutation.isPending ? t('common.loading') : t('settings.navExportData')}

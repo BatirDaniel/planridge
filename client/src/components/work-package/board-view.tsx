@@ -19,7 +19,7 @@ import { toast } from 'sonner';
 import { workPackagesApi } from '@/api/workPackages';
 import { useProjectPermissions } from '@/lib/useProjectPermissions';
 import { deleteWorkPackageWithUndo } from '@/lib/undoable-delete';
-import { initials, formatDate, ticketKey } from '@/lib/ui';
+import { formatDate, initials, isOverdue, ticketKey } from '@/lib/ui';
 import type { WorkPackage, WorkPackageStatus } from '@/types';
 import { WorkPackageStatusOrder } from '@/types';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -188,7 +188,7 @@ function Column({
   const { setNodeRef, isOver } = useDroppable({ id: status, data: { status } });
 
   return (
-    <div className="flex flex-col w-72 shrink-0 rounded-lg bg-muted/40">
+    <div className="flex flex-col w-72 shrink-0 rounded-xl bg-muted/60">
       <div className="flex items-center justify-between px-2.5 py-2">
         <h3 className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
           <StatusDot status={status} />
@@ -196,7 +196,7 @@ function Column({
           <span className="text-muted-foreground/60">{items.length}</span>
         </h3>
         {canEdit && (
-          <button onClick={onCreate} className="text-muted-foreground hover:text-foreground hover:bg-background rounded p-1 transition-colors">
+          <button onClick={onCreate} aria-label={t('workPackage.newTask')} className="text-muted-foreground hover:text-foreground hover:bg-background rounded p-1 transition-colors">
             <Plus className="size-3.5" />
           </button>
         )}
@@ -311,27 +311,27 @@ function SortableCard({
 function Card({ item, projectIdentifier, dragging }: { item: WorkPackage; projectIdentifier: string; dragging?: boolean }) {
   return (
     <div
-      className={`bg-card rounded-md border p-2.5 cursor-pointer hover:border-primary/40 hover:shadow-sm transition-all ${
+      className={`bg-card rounded-lg border p-3 cursor-pointer shadow-xs hover:border-foreground/25 transition-all ${
         dragging ? 'shadow-lg rotate-1' : ''
       }`}
     >
-      <p className="font-mono-key text-muted-foreground text-[10px] mb-1">{ticketKey(projectIdentifier, item.sequence)}</p>
+      <p className="font-mono-key text-muted-foreground text-[11px] mb-1">{ticketKey(projectIdentifier, item.sequence)}</p>
       <p className="text-sm font-medium mb-2 line-clamp-2 leading-snug">{item.subject}</p>
       <div className="flex items-center justify-between">
         <PriorityBadge priority={item.priority} />
         {item.assignees.length > 0 ? (
           <div className="flex -space-x-1.5">
             {item.assignees.slice(0, 3).map((a) => (
-              <Avatar key={a.id} className="border-card size-5 border-2" title={a.fullName}>
+              <Avatar key={a.id} className="ring-card size-6 ring-2" title={a.fullName}>
                 <AvatarFallback style={{ backgroundColor: a.avatarColor }}>{initials(a.fullName)}</AvatarFallback>
               </Avatar>
             ))}
           </div>
         ) : (
-          <div className="size-5" />
+          <div className="size-6" />
         )}
       </div>
-      {item.dueDate && <p className="text-muted-foreground text-[11px] mt-1.5">{formatDate(item.dueDate)}</p>}
+      {item.dueDate && <p className={`mt-1.5 text-[11px] ${isOverdue(item) ? 'text-destructive font-medium' : 'text-muted-foreground'}`}>{formatDate(item.dueDate)}</p>}
     </div>
   );
 }

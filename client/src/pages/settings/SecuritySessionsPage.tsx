@@ -55,7 +55,7 @@ export function SecuritySessionsPage() {
             const Icon = DEVICE_ICON[s.device ?? ''] ?? Laptop;
             return (
               <Card key={s.id}>
-                <CardContent className="flex items-center gap-3 pt-6">
+                <CardContent className="flex items-center gap-3 pt-5">
                   <div className="bg-muted flex size-9 shrink-0 items-center justify-center rounded-lg">
                     <Icon className="text-muted-foreground size-4" />
                   </div>

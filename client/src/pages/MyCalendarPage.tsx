@@ -9,10 +9,7 @@ import { workPackagesApi } from '@/api/workPackages';
 import { useAuthStore } from '@/store/auth';
 import { periodRange } from '@/lib/period';
 import type { CalendarEvent, CalendarTask } from '@/types';
-import { Separator } from '@/components/ui/separator';
-import { SidebarTrigger } from '@/components/ui/sidebar';
-import { ThemeToggle } from '@/components/theme-toggle';
-import { NotificationBell } from '@/components/notification-bell';
+import { PageHeader } from '@/components/page-header';
 import { CalendarShell } from '@/components/calendar/calendar-shell';
 import type { CalendarMode } from '@/components/calendar/calendar-toolbar';
 import { EventDialog } from '@/components/calendar/event-dialog';
@@ -97,15 +94,7 @@ export function MyCalendarPage() {
 
   return (
     <div className="flex h-full flex-col">
-      <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4">
-        <SidebarTrigger />
-        <Separator orientation="vertical" className="h-4" />
-        <h1 className="text-sm font-medium">{t('calendar.title')}</h1>
-        <div className="ml-auto flex items-center gap-1">
-          <NotificationBell />
-          <ThemeToggle />
-        </div>
-      </header>
+      <PageHeader title={t('calendar.title')} />
 
       <div className="min-h-0 flex-1">
         <CalendarShell

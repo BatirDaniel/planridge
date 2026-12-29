@@ -49,7 +49,8 @@
     "haveAccount": "Hai già un account?",
     "signIn": "Accedi",
     "loginFailed": "Accesso non riuscito.",
-    "registerFailed": "Registrazione non riuscita."
+    "registerFailed": "Registrazione non riuscita.",
+    "pitch": "Scopri cosa è in ritardo, cosa viene dopo e chi se ne occupa, senza chiedere in giro."
   },
   "nav": {
     "projects": "Progetti",
@@ -66,12 +67,14 @@
     "time": "Tempo",
     "team": "Team",
     "notifications": "Notifiche",
-    "calendar": "Calendario"
+    "calendar": "Calendario",
+    "overview": "Panoramica",
+    "projectSettings": "Impostazioni progetto"
   },
   "command": {
     "title": "Comando rapido",
     "description": "Naviga o crea",
-    "placeholder": "Cerca un progetto o un'azione...",
+    "placeholder": "Cerca attività, pagine e progetti...",
     "actions": "Azioni",
     "allProjects": "Tutti i progetti",
     "newProject": "Nuovo progetto",
@@ -85,7 +88,9 @@
     "noProjects": "Non hai ancora nessun progetto.",
     "createFirst": "Crea il tuo primo progetto",
     "activeOf": "{{count}} attive / {{total}}",
-    "archived": "Archiviato"
+    "archived": "Archiviato",
+    "searchPlaceholder": "Cerca progetti...",
+    "closedOf": "{{closed}} di {{total}} chiuse"
   },
   "project": {
     "newProject": "Nuovo progetto",
@@ -566,5 +571,41 @@
     "responseAccepted": "Accettato",
     "responseDeclined": "Rifiutato",
     "responseTentative": "Forse"
+  },
+  "overview": {
+    "greeting": "Ciao, {{name}}",
+    "subtitle": "Il tuo lavoro in tutti i progetti.",
+    "openTasks": "Attività aperte",
+    "overdue": "In ritardo",
+    "dueThisWeek": "In scadenza nei prossimi 7 giorni",
+    "hoursThisWeek": "Ore registrate in 7 giorni",
+    "nextTasks": "Prossime attività",
+    "noTasks": "Al momento non hai attività assegnate.",
+    "upcomingEvents": "Prossimi 7 giorni",
+    "noEvents": "Nessun evento nei prossimi 7 giorni.",
+    "byStatus": "Le mie attività per stato",
+    "today": "Oggi",
+    "tomorrow": "Domani"
+  },
+  "projectSettings": {
+    "details": "Dettagli",
+    "adminsOnly": "Solo gli amministratori del progetto possono modificare queste impostazioni.",
+    "archiveTitle": "Archivia progetto",
+    "restoreTitle": "Ripristina progetto",
+    "archiveDesc": "I progetti archiviati conservano i dati e passano in fondo all'elenco.",
+    "deleteTitle": "Elimina progetto",
+    "deleteDesc": "Elimina il progetto con attività, commenti, ore, eventi e pagine wiki. L'operazione non può essere annullata.",
+    "deleteConfirm": "Scrivi \"{{name}}\" per eliminare il progetto e tutto il suo contenuto.",
+    "deletedToast": "Il progetto \"{{name}}\" è stato eliminato"
+  },
+  "errors": {
+    "notFoundTitle": "Pagina non trovata",
+    "notFoundBody": "L'indirizzo potrebbe essere errato o la pagina è stata rimossa.",
+    "goToOverview": "Vai alla panoramica",
+    "crashTitle": "La pagina ha smesso di funzionare",
+    "crashBody": "Ricarica per continuare. Le modifiche salvate non sono interessate.",
+    "reload": "Ricarica",
+    "loadFailed": "Impossibile caricare il tuo lavoro. Controlla la connessione e riprova.",
+    "retry": "Riprova"
   }
 }

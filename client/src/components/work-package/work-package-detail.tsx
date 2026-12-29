@@ -163,19 +163,28 @@ function DetailBody({
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex items-start justify-between gap-2 border-b py-4 pl-4 pr-14">
-        <div className="min-w-0">
+      <div className="flex items-start justify-between gap-2 border-b py-3 pl-4 pr-12">
+        <div className="min-w-0 flex-1">
           <p className="font-mono-key text-xs text-muted-foreground mb-1">{key}</p>
-          <Input
+          {/* A textarea so long titles wrap; Enter saves instead of adding a line. */}
+          <textarea
+            rows={1}
+            aria-label={t('workPackage.columns.title')}
             value={subject}
-            onChange={(e) => setSubject(e.target.value)}
+            onChange={(e) => setSubject(e.target.value.replace(/\n/g, ' '))}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                e.currentTarget.blur();
+              }
+            }}
             onBlur={() => commit('subject')}
             readOnly={!canEdit}
-            className="h-auto border-none px-0 text-base font-semibold shadow-none focus-visible:ring-0"
+            className="focus-visible:bg-muted/60 -mx-1 block field-sizing-content w-full resize-none rounded-sm bg-transparent px-1 text-base leading-snug font-semibold outline-none"
           />
         </div>
         {canEdit && (
-          <Button variant="ghost" size="icon" onClick={onDelete} className="text-muted-foreground hover:text-destructive shrink-0">
+          <Button variant="ghost" size="icon" onClick={onDelete} aria-label={t('common.delete')} className="text-muted-foreground hover:text-destructive -mt-1 size-8 shrink-0">
             <Trash2 className="size-4" />
           </Button>
         )}
@@ -277,7 +286,7 @@ function DetailBody({
             step={5}
             defaultValue={workPackage.percentDone}
             onMouseUp={(e) => updateMutation.mutate({ percentDone: Number((e.target as HTMLInputElement).value) })}
-            className="w-full accent-primary"
+            className="w-full accent-brand"
           />
         </div>
 

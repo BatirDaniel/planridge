@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, Clock, Pencil, Trash2 } from 'lucide-react';
 import { isWithinInterval, parseISO } from 'date-fns';
 import { toast } from 'sonner';
 
+import { projectsApi } from '@/api/projects';
 import { projectTimeApi } from '@/api/time';
 import { useAuthStore } from '@/store/auth';
 import { buildBuckets, formatRangeLabel, periodRange, shiftAnchor, useDateLocale, type Period } from '@/lib/period';
@@ -47,6 +48,13 @@ export function TimePage() {
     queryFn: () => projectTimeApi.list(projectId!),
     enabled: !!projectId,
   });
+
+  const { data: members } = useQuery({
+    queryKey: ['members', projectId],
+    queryFn: () => projectsApi.members(projectId!),
+    enabled: !!projectId,
+  });
+  const colorOf = useMemo(() => new Map(members?.map((m) => [m.userId, m.avatarColor])), [members]);
 
   const { start, end } = periodRange(period, anchor);
 
@@ -140,23 +148,23 @@ export function TimePage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
-          <CardContent className="pt-4">
+          <CardContent className="pt-5">
             <p className="text-muted-foreground text-xs mb-1">{t('time.totalLogged')}</p>
-            <p className="flex items-center gap-2 text-2xl font-bold">
-              <Clock className="text-primary size-5" />
+            <p className="flex items-center gap-2 text-2xl font-semibold tracking-tight tabular-nums">
+              <Clock className="text-muted-foreground size-5" />
               {total}h
             </p>
           </CardContent>
         </Card>
         <Card className="md:col-span-2">
-          <CardContent className="pt-4">
+          <CardContent className="pt-5">
             <p className="text-muted-foreground text-xs mb-2">{t('time.distribution')}</p>
             <div className="space-y-2">
               {byUser.map((u) => (
                 <div key={u.userName} className="flex items-center gap-3">
                   <span className="w-32 truncate text-sm">{u.userName}</span>
                   <div className="bg-muted h-2 flex-1 rounded-full">
-                    <div className="bg-primary h-2 rounded-full" style={{ width: `${total ? (u.hours / total) * 100 : 0}%` }} />
+                    <div className="bg-brand h-2 rounded-full" style={{ width: `${total ? (u.hours / total) * 100 : 0}%` }} />
                   </div>
                   <span className="w-12 text-right text-sm font-medium">{u.hours}h</span>
                 </div>
@@ -169,16 +177,16 @@ export function TimePage() {
 
       {periodLabel && (
         <Card>
-          <CardContent className="pt-4">
+          <CardContent className="pt-5">
             <p className="text-muted-foreground text-xs mb-3">{periodLabel}</p>
             <div className="flex items-end gap-2" style={{ height: 120 }}>
               {bucketHours.map((b) => (
-                <div key={b.key} className="flex flex-1 flex-col items-center gap-1.5">
+                <div key={b.key} className="flex h-full flex-1 flex-col items-center gap-1.5">
                   <span className="text-xs font-medium">{b.hours > 0 ? `${b.hours}h` : ''}</span>
-                  <div className="flex w-full flex-1 items-end">
+                  <div className="flex min-h-0 w-full flex-1 items-end justify-center">
                     <div
-                      className="bg-primary w-full rounded-t-sm transition-all"
-                      style={{ height: `${Math.max(2, (b.hours / bucketMax) * 100)}%` }}
+                      className="bg-brand w-full max-w-12 rounded-t-sm transition-all"
+                      style={{ height: b.hours > 0 ? `${Math.max(2, (b.hours / bucketMax) * 100)}%` : 0 }}
                     />
                   </div>
                   <span className="text-muted-foreground text-center text-[11px] leading-tight whitespace-nowrap">{b.label}</span>
@@ -227,7 +235,7 @@ export function TimePage() {
                 <TableCell>
                   <div className="flex items-center gap-2">
                     <Avatar className="size-6">
-                      <AvatarFallback>{initials(e.userName)}</AvatarFallback>
+                      <AvatarFallback style={{ backgroundColor: colorOf.get(e.userId) }}>{initials(e.userName)}</AvatarFallback>
                     </Avatar>
                     {e.userName}
                   </div>
@@ -235,7 +243,7 @@ export function TimePage() {
                 <TableCell className="text-muted-foreground">{e.workPackageSubject}</TableCell>
                 <TableCell className="text-muted-foreground">{formatDate(e.spentOn)}</TableCell>
                 <TableCell className="text-muted-foreground">{e.comment ?? '—'}</TableCell>
-                <TableCell className="text-primary text-right font-medium">{e.hours}h</TableCell>
+                <TableCell className="text-right font-medium">{e.hours}h</TableCell>
                 <TableCell className="text-right">
                   {e.userId === currentUser?.id && (
                     <Button variant="ghost" size="icon" className="text-muted-foreground size-7" onClick={() => openEdit(e)}>
