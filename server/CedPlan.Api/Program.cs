@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using System.Text;
 using CedPlan.Application.Projects;
 using CedPlan.Application.WorkPackages;
@@ -13,6 +14,18 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// The signing key is a secret, so it never lives in appsettings.json. Set it with user-secrets or the
+// Jwt__Key environment variable. Development falls back to a random key that lasts until the next restart.
+const int MinJwtKeyBytes = 32;
+if (string.IsNullOrWhiteSpace(builder.Configuration["Jwt:Key"]) && builder.Environment.IsDevelopment())
+{
+    builder.Configuration["Jwt:Key"] = Convert.ToBase64String(RandomNumberGenerator.GetBytes(48));
+    Console.WriteLine("Jwt:Key is not set. Using a temporary key, so everyone is signed out when the API restarts.");
+}
+var jwtKey = builder.Configuration["Jwt:Key"] ?? string.Empty;
+if (Encoding.UTF8.GetByteCount(jwtKey) < MinJwtKeyBytes)
+    throw new InvalidOperationException($"Jwt:Key must be set to at least {MinJwtKeyBytes} bytes (environment variable Jwt__Key).");
 
 builder.Services.AddControllers().AddJsonOptions(options =>
 {
@@ -84,7 +97,6 @@ builder.Services.AddScoped<AddWorkPackageComment>();
 builder.Services.AddScoped<AddWorkPackageTimeEntry>();
 builder.Services.AddSignalR();
 
-var jwtKey = builder.Configuration["Jwt:Key"]!;
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -152,7 +164,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy =>
     {
-        policy.WithOrigins("http://localhost:5173", "http://127.0.0.1:5173")
+        policy.WithOrigins(builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [])
             .AllowAnyHeader()
             .AllowAnyMethod()
             .AllowCredentials();
