@@ -118,7 +118,7 @@ export function ExportDialog({ open, onOpenChange, projectName, projectIdentifie
       const activeFields = ALL_FIELDS.filter((f) => fields.has(f));
 
       const workbook = new ExcelJS.Workbook();
-      workbook.creator = 'CEDPlan';
+      workbook.creator = 'Planridge';
       workbook.created = new Date();
 
       const sheetName = (projectIdentifier || 'Tasks').replace(/[\\/*?:[\]]/g, '').slice(0, 28) || 'Tasks';

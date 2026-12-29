@@ -11,7 +11,7 @@ interface AuthState {
   logout: () => void;
 }
 
-const storedUser = localStorage.getItem('cedplan_user');
+const storedUser = localStorage.getItem('planridge_user');
 
 function syncPreferences(user: User) {
   if (user.preferredLanguage) i18n.changeLanguage(user.preferredLanguage);
@@ -20,21 +20,21 @@ function syncPreferences(user: User) {
 
 export const useAuthStore = create<AuthState>((set) => ({
   user: storedUser ? JSON.parse(storedUser) : null,
-  token: localStorage.getItem('cedplan_token'),
+  token: localStorage.getItem('planridge_token'),
   setAuth: (token, user) => {
-    localStorage.setItem('cedplan_token', token);
-    localStorage.setItem('cedplan_user', JSON.stringify(user));
+    localStorage.setItem('planridge_token', token);
+    localStorage.setItem('planridge_user', JSON.stringify(user));
     syncPreferences(user);
     set({ token, user });
   },
   updateUser: (user) => {
-    localStorage.setItem('cedplan_user', JSON.stringify(user));
+    localStorage.setItem('planridge_user', JSON.stringify(user));
     syncPreferences(user);
     set({ user });
   },
   logout: () => {
-    localStorage.removeItem('cedplan_token');
-    localStorage.removeItem('cedplan_user');
+    localStorage.removeItem('planridge_token');
+    localStorage.removeItem('planridge_user');
     set({ token: null, user: null });
   },
 }));

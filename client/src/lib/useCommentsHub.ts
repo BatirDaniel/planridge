@@ -11,7 +11,7 @@ function getConnection(): signalR.HubConnection {
   if (!connection) {
     connection = new signalR.HubConnectionBuilder()
       .withUrl(`${API_ORIGIN}/hubs/comments`, {
-        accessTokenFactory: () => localStorage.getItem('cedplan_token') ?? '',
+        accessTokenFactory: () => localStorage.getItem('planridge_token') ?? '',
       })
       .withAutomaticReconnect()
       .build();

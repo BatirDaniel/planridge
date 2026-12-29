@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Planridge.Api/Planridge.Api.csproj" />
+  <Project Path="Planridge.Application/Planridge.Application.csproj" />
+  <Project Path="Planridge.Domain/Planridge.Domain.csproj" />
+  <Project Path="Planridge.Infrastructure/Planridge.Infrastructure.csproj" />
+</Solution>

@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "CEDPlan",
+    "name": "Planridge",
     "tagline": "Project Management"
   },
   "common": {
@@ -79,7 +79,7 @@
   },
   "dashboard": {
     "title": "Projects",
-    "subtitle": "Manage tasks, teams and progress in CEDPlan.",
+    "subtitle": "Manage tasks, teams and progress in Planridge.",
     "newProject": "New project",
     "loading": "Loading...",
     "noProjects": "You don't have any projects yet.",
@@ -349,7 +349,7 @@
   },
   "preferences": {
     "title": "Preferences",
-    "desc": "Customize how CEDPlan behaves for you.",
+    "desc": "Customize how Planridge behaves for you.",
     "generalTitle": "General",
     "language": "Language",
     "timezone": "Time zone",
@@ -454,7 +454,7 @@
     "calendarDesc": "Connect and sync your calendar to show events in project timelines and detect busy periods."
   },
   "privacy": {
-    "activityDesc": "A summary of your recent activity in CEDPlan.",
+    "activityDesc": "A summary of your recent activity in Planridge.",
     "activityProjectsJoined": "Projects joined",
     "activityTasksCreated": "Tasks created",
     "activityTasksCompleted": "Tasks completed",

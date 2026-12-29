@@ -1,10 +1,10 @@
-# CEDPlan
+# Planridge
 
 Aplicație de management de proiecte (inspirată de OpenProject) — React + ASP.NET Core Web API + SQL Server.
 
 ## Structură
 
-- `server/CedPlan.Api` — API REST ASP.NET Core 10, EF Core, autentificare JWT, SQL Server
+- `server/Planridge.Api` — API REST ASP.NET Core 10, EF Core, autentificare JWT, SQL Server
 - `client` — aplicație React 19 + TypeScript + Vite, Tailwind CSS 4
 
 ## Funcționalități
@@ -25,11 +25,11 @@ Aplicație de management de proiecte (inspirată de OpenProject) — React + ASP
 Necesită .NET SDK 10 și un SQL Server local (folosește instanța implicită `localhost` cu autentificare Windows — vezi `appsettings.json`).
 
 ```bash
-cd server/CedPlan.Api
+cd server/Planridge.Api
 dotnet run
 ```
 
-API-ul pornește pe `http://localhost:5102`. Baza de date `CedPlanDb` și schema sunt create automat la pornire (migrații EF Core aplicate în `Program.cs`).
+API-ul pornește pe `http://localhost:5102`. Baza de date `PlanridgeDb` și schema sunt create automat la pornire (migrații EF Core aplicate în `Program.cs`).
 
 Swagger UI: `http://localhost:5102/swagger`
 
@@ -47,6 +47,6 @@ Aplicația pornește pe `http://localhost:5173`.
 
 ## Configurare
 
-- Connection string SQL Server: `server/CedPlan.Api/appsettings.json` → `ConnectionStrings:DefaultConnection`
-- Cheie JWT: `server/CedPlan.Api/appsettings.json` → `Jwt:Key` (schimbă în producție)
+- Connection string SQL Server: `server/Planridge.Api/appsettings.json` → `ConnectionStrings:DefaultConnection`
+- Cheie JWT: `server/Planridge.Api/appsettings.json` → `Jwt:Key` (schimbă în producție)
 - URL API în frontend: `client/src/api/client.ts` → `API_BASE_URL`

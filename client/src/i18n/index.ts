@@ -25,7 +25,7 @@ i18n
     interpolation: { escapeValue: false },
     detection: {
       order: ['localStorage', 'navigator'],
-      lookupLocalStorage: 'cedplan_lang',
+      lookupLocalStorage: 'planridge_lang',
       caches: ['localStorage'],
     },
   });
