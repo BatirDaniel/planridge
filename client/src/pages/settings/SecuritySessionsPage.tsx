@@ -69,7 +69,7 @@ export function SecuritySessionsPage() {
                       )}
                     </p>
                     <p className="text-muted-foreground text-xs">
-                      {s.ipAddress ?? '—'} · {t('security.lastActive', { date: formatDate(s.lastActiveAt) })}
+                      {s.ipAddress ?? '-'} · {t('security.lastActive', { date: formatDate(s.lastActiveAt) })}
                     </p>
                   </div>
                   {!s.isCurrent && (

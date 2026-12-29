@@ -60,7 +60,7 @@ export function formatRangeLabel(period: Period, anchor: Date, locale: Locale, w
     case 'day':
       return format(anchor, 'PPP', { locale });
     case 'week':
-      return `${format(start, 'd MMM', { locale })} – ${format(end, 'd MMM yyyy', { locale })}`;
+      return `${format(start, 'd MMM', { locale })} - ${format(end, 'd MMM yyyy', { locale })}`;
     case 'month':
       return format(anchor, 'MMMM yyyy', { locale });
     case 'year':
@@ -92,7 +92,7 @@ export function buildBuckets(period: Period, anchor: Date, locale: Locale, weekS
         const bEnd = endOfWeek(wStart, { weekStartsOn });
         return {
           key: bStart.toISOString(),
-          label: `${format(bStart, 'd MMM', { locale })} – ${format(bEnd, 'd MMM', { locale })}`,
+          label: `${format(bStart, 'd MMM', { locale })} - ${format(bEnd, 'd MMM', { locale })}`,
           start: bStart,
           end: bEnd,
         };

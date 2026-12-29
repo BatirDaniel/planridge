@@ -11,7 +11,7 @@ namespace Planridge.Application.WorkPackages;
 
 /// <summary>
 /// Adds a comment, pushes it live to everyone viewing the work package (SignalR), and notifies the
-/// author + assignees ("newComment") separately from anyone @mentioned ("mentioned") — a mentioned
+/// author + assignees ("newComment") separately from anyone @mentioned ("mentioned"). A mentioned
 /// recipient gets only the mention notification, not both.
 /// </summary>
 public class AddWorkPackageComment

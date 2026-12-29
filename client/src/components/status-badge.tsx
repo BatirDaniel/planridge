@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 import { priorityMeta, statusMeta } from '@/lib/ui';
 import type { WorkPackagePriority, WorkPackageStatus } from '@/types';
 
-/** Status as a small dot + colored text — never a large fill, keeps dense views calm. */
+/** Status as a small dot + colored text, never a large fill. Keeps dense views calm. */
 export function StatusBadge({ status, className }: { status: WorkPackageStatus; className?: string }) {
   const { t } = useTranslation();
   const meta = statusMeta[status];

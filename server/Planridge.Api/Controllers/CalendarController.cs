@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Planridge.Api.Controllers;
 
 /// <summary>
-/// The global, cross-project "my calendar" — events I'm attending/created and tasks assigned to me,
+/// The global, cross-project "my calendar": events I'm attending/created and tasks assigned to me,
 /// across every project I'm a member of. Per-project access is implied by the ProjectMembers join,
 /// so there's no separate role check here (unlike CalendarEventsController).
 /// </summary>

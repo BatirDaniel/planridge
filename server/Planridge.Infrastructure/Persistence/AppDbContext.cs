@@ -115,7 +115,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid
         {
             e.HasOne(x => x.Project).WithMany().HasForeignKey(x => x.ProjectId).OnDelete(DeleteBehavior.Cascade);
             // Restrict, not Cascade/SetNull: CalendarEvent is reachable from Project both directly and via
-            // WorkPackage (which itself cascades from Project) — SQL Server rejects the resulting multiple
+            // WorkPackage (which itself cascades from Project). SQL Server rejects the resulting multiple
             // cascade paths. The link is cleared explicitly in WorkPackagesController.Delete instead.
             e.HasOne(x => x.WorkPackage).WithMany().HasForeignKey(x => x.WorkPackageId).OnDelete(DeleteBehavior.Restrict);
             e.HasOne(x => x.CreatedBy).WithMany().HasForeignKey(x => x.CreatedById).OnDelete(DeleteBehavior.Restrict);
@@ -134,7 +134,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid
 
         // Every DateTime column in this app is written as DateTime.UtcNow (verified: no DateTime.Now/.Today
         // usage anywhere in the backend), but SQL Server hands it back with Kind=Unspecified, which
-        // System.Text.Json then serializes WITHOUT a trailing "Z" — so the browser parses it as local time.
+        // System.Text.Json then serializes WITHOUT a trailing "Z", so the browser parses it as local time.
         // This stamps Kind=Utc on every DateTime/DateTime? property on read. It's identity on write (no
         // migration, no data rewrite) and fixes in-process comparisons too, not just the JSON wire format.
         var utcConverter = new ValueConverter<DateTime, DateTime>(

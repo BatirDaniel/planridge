@@ -36,7 +36,7 @@ public class ApplicationUser : IdentityUser<Guid>
     public string DefaultCalendarView { get; set; } = "month"; // month | week | day
     public int DefaultEventDurationMinutes { get; set; } = 60;
 
-    // Notifications — serialized NotificationPreferences JSON (per-type channel matrix + digest)
+    // Notifications: serialized NotificationPreferences JSON (per-type channel matrix + digest)
     public string NotificationPreferencesJson { get; set; } = "{}";
 
     // Working hours

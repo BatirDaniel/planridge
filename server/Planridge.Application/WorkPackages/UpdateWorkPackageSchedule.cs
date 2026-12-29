@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Planridge.Application.WorkPackages;
 
-/// <summary>Date-only update (used by calendar drag-to-reschedule) — deliberately touches nothing else,
+/// <summary>Date-only update (used by calendar drag-to-reschedule). Deliberately touches nothing else,
 /// so dragging a task on the calendar can never wipe its description or other fields.</summary>
 public class UpdateWorkPackageSchedule
 {

@@ -53,7 +53,7 @@ public class ProjectsController : ControllerBase
         _removeMember = removeMember;
     }
 
-    /// <summary>True only if the project exists AND the caller's resolved role meets the minimum — mirrors
+    /// <summary>True only if the project exists AND the caller's resolved role meets the minimum. Mirrors
     /// the original inline check, which reported a nonexistent project the same way as an insufficient role
     /// (Forbid), so that quirk is preserved rather than "fixed" into a 404 here.</summary>
     private async Task<bool> HasRoleAsync(Guid projectId, ProjectRole minRole)

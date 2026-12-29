@@ -242,7 +242,7 @@ export function TimePage() {
                 </TableCell>
                 <TableCell className="text-muted-foreground">{e.workPackageSubject}</TableCell>
                 <TableCell className="text-muted-foreground">{formatDate(e.spentOn)}</TableCell>
-                <TableCell className="text-muted-foreground">{e.comment ?? '—'}</TableCell>
+                <TableCell className="text-muted-foreground">{e.comment ?? '-'}</TableCell>
                 <TableCell className="text-right font-medium">{e.hours}h</TableCell>
                 <TableCell className="text-right">
                   {e.userId === currentUser?.id && (

@@ -10,7 +10,7 @@ public enum UserStatus
     Offline = 4,
 }
 
-/// <summary>Workspace-wide (organization-level) role — distinct from the per-project <see cref="ProjectRole"/>.</summary>
+/// <summary>Workspace-wide (organization-level) role, distinct from the per-project <see cref="ProjectRole"/>.</summary>
 public enum SystemRole
 {
     /// <summary>Regular user: can create and join projects.</summary>

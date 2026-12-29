@@ -60,7 +60,7 @@ export function EventDetailSheet({ event, onClose, onEdit, feedQueryKey }: Event
                   <p>
                     {event.isAllDay
                       ? t('calendar.allDay')
-                      : `${new Date(event.startsAt).toLocaleString()} – ${new Date(event.endsAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`}
+                      : `${new Date(event.startsAt).toLocaleString()} - ${new Date(event.endsAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`}
                   </p>
                 </div>
               </div>
