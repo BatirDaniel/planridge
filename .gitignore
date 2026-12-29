@@ -1,7 +1,37 @@
+# Dependencies
 node_modules/
+
+# Build output
 bin/
 obj/
 dist/
-.vs/
-*.user
+*.tsbuildinfo
+TestResults/
+coverage/
+
+# Secrets and local configuration (commit *.example files instead)
 .env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.Production.json
+secrets.json
+*.pfx
+*.pem
+*.key
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+
+# User uploads (runtime data, never source)
+server/*/wwwroot/uploads/*
+!server/*/wwwroot/uploads/.gitkeep
+
+# Editors and OS
+.vs/
+.vscode/
+.idea/
+*.user
+.DS_Store
