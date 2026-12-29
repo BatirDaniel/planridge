@@ -1,7 +1,9 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.RateLimiting;
+using Planridge.Application.Overview;
 using Planridge.Application.Projects;
+using Planridge.Application.Search;
 using Planridge.Application.WorkPackages;
 using Planridge.Domain.Access;
 using Planridge.Infrastructure.Access;
@@ -58,8 +60,9 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddPlanridgeDatabase(builder.Configuration);
+builder.Services.AddHealthChecks().AddDbContextCheck<AppDbContext>();
+builder.Services.AddProblemDetails();
 
 builder.Services.AddIdentity<ApplicationUser, IdentityRole<Guid>>(options =>
 {
@@ -75,6 +78,9 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole<Guid>>(options =>
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<NotificationService>();
 builder.Services.AddScoped<PermissionService>();
+builder.Services.AddScoped<DemoDataSeeder>();
+builder.Services.AddScoped<OverviewQueries>();
+builder.Services.AddScoped<SearchQueries>();
 builder.Services.AddScoped<IProjectAccess, ProjectAccess>();
 
 // Projects bounded-context use cases (Planridge.Application.Projects) — one class per operation.
@@ -189,6 +195,8 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+app.UseExceptionHandler();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -211,14 +219,19 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapHealthChecks("/health");
 app.MapHub<CommentsHub>("/hubs/comments");
 app.MapHub<NotificationsHub>("/hubs/notifications");
 
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    db.Database.Migrate();
+    await DatabaseSetup.PrepareAsync(db);
     await PermissionService.SeedDefaultsAsync(db);
+    await scope.ServiceProvider.GetRequiredService<DemoDataSeeder>().SeedAsync(app.Configuration["Demo:Password"]);
 }
 
 app.Run();
+
+/// <summary>Exposed so the integration tests can host the API.</summary>
+public partial class Program;
