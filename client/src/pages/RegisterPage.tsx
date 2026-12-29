@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Loader2 } from 'lucide-react';
 import { authApi } from '@/api/auth';
 import { useAuthStore } from '@/store/auth';
 import { AuthShell, FormError } from '@/components/auth-shell';
@@ -50,13 +51,14 @@ export function RegisterPage() {
           <Input id="password" type="password" autoComplete="new-password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t('auth.minChars')} />
         </div>
         <Button type="submit" disabled={loading} className="w-full">
+          {loading && <Loader2 className="animate-spin" />}
           {loading ? t('auth.registering') : t('auth.register')}
         </Button>
       </form>
 
       <p className="text-muted-foreground mt-6 text-center text-sm">
         {t('auth.haveAccount')}{' '}
-        <Link to="/login" className="text-foreground font-medium underline underline-offset-4">
+        <Link to="/login" className="text-primary font-medium underline underline-offset-4">
           {t('auth.signIn')}
         </Link>
       </p>
