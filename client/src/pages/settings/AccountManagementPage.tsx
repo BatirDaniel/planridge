@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -21,7 +20,6 @@ import { Label } from '@/components/ui/label';
 
 export function AccountManagementPage() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const logout = useAuthStore((s) => s.logout);
 
   const [deactivateOpen, setDeactivateOpen] = React.useState(false);
@@ -33,7 +31,7 @@ export function AccountManagementPage() {
     onSuccess: () => {
       toast.success(t('account.deactivated'));
       logout();
-      navigate('/login');
+      window.location.assign('/login');
     },
   });
 
@@ -42,7 +40,7 @@ export function AccountManagementPage() {
     onSuccess: () => {
       toast.success(t('account.deleted'));
       logout();
-      navigate('/login');
+      window.location.assign('/login');
     },
     onError: (err: any) => {
       toast.error(err.response?.data?.message ?? t('account.deleteFailed'), { duration: 8000 });

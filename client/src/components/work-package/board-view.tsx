@@ -69,6 +69,7 @@ export function BoardView({ projectId, projectIdentifier, items, onSelect, onCre
         type: wp.type,
         status: wp.status,
         priority: wp.priority,
+        parentId: wp.parentId,
         assigneeIds: wp.assignees.map((a) => a.id),
         startDate: wp.startDate,
         dueDate: wp.dueDate,

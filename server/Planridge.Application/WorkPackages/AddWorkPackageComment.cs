@@ -27,11 +27,17 @@ public class AddWorkPackageComment
         _notifications = notifications;
     }
 
+    /// <exception cref="NotFoundException">No such work package in this project.</exception>
     /// <exception cref="ValidationException">Both the text and the image are empty.</exception>
     public async Task<CommentDto> Handle(Guid projectId, Guid workPackageId, Guid authorId, CreateCommentDto dto)
     {
         if (string.IsNullOrWhiteSpace(dto.Text) && string.IsNullOrWhiteSpace(dto.ImageUrl))
-            throw new ValidationException("Mesajul nu poate fi gol.");
+            throw new ValidationException("The message cannot be empty.");
+
+        var wp = await _db.WorkPackages.Include(w => w.Assignees)
+            .FirstOrDefaultAsync(w => w.Id == workPackageId && w.ProjectId == projectId)
+            ?? throw new NotFoundException();
+        var memberIds = await _db.ProjectMembers.Where(m => m.ProjectId == projectId).Select(m => m.UserId).ToListAsync();
 
         var comment = new Comment
         {
@@ -39,7 +45,7 @@ public class AddWorkPackageComment
             AuthorId = authorId,
             Text = dto.Text ?? string.Empty,
             ImageUrl = dto.ImageUrl,
-            MentionedUserIds = WorkPackageMapper.SerializeMentions(dto.MentionedUserIds),
+            MentionedUserIds = WorkPackageMapper.SerializeMentions(dto.MentionedUserIds?.Intersect(memberIds).ToList()),
         };
         _db.Comments.Add(comment);
         await _db.SaveChangesAsync();
@@ -49,25 +55,18 @@ public class AddWorkPackageComment
 
         await _hub.Clients.Group(CommentsHub.GroupName(workPackageId)).SendAsync("ReceiveComment", result);
 
-        var wp = await _db.WorkPackages.Include(w => w.Assignees).FirstOrDefaultAsync(w => w.Id == workPackageId && w.ProjectId == projectId);
-        if (wp != null)
-        {
-            var mentioned = WorkPackageMapper.ParseMentions(comment.MentionedUserIds);
-            var recipients = new HashSet<Guid>();
-            if (wp.AuthorId != Guid.Empty) recipients.Add(wp.AuthorId);
-            foreach (var a in wp.Assignees) recipients.Add(a.UserId);
-            recipients.ExceptWith(mentioned);
+        var mentioned = WorkPackageMapper.ParseMentions(comment.MentionedUserIds);
+        var recipients = wp.Assignees.Select(a => a.UserId).Append(wp.AuthorId).Except(mentioned);
 
-            await _notifications.NotifyManyAsync(
-                recipients, authorId, "newComment",
-                $"{comment.Author?.FullName} a comentat",
-                wp.Subject, projectId, wp.Id);
+        await _notifications.NotifyManyAsync(
+            recipients, authorId, "newComment",
+            $"{comment.Author?.FullName} commented",
+            wp.Subject, projectId, wp.Id);
 
-            await _notifications.NotifyManyAsync(
-                mentioned, authorId, "mentioned",
-                $"{comment.Author?.FullName} te-a menționat",
-                wp.Subject, projectId, wp.Id);
-        }
+        await _notifications.NotifyManyAsync(
+            mentioned, authorId, "mentioned",
+            $"{comment.Author?.FullName} mentioned you",
+            wp.Subject, projectId, wp.Id);
 
         return result;
     }

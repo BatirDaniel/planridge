@@ -145,14 +145,20 @@ public class ProjectsController : ControllerBase
     {
         if (!await HasRoleAsync(id, ProjectRole.Admin)) return Forbid();
 
+        var actorRole = (await _access.GetRoleAsync(this.GetUserId(), id))!.Value;
+
         try
         {
-            await _updateMemberRole.Handle(id, memberId, dto);
+            await _updateMemberRole.Handle(id, memberId, actorRole, dto);
             return NoContent();
         }
         catch (NotFoundException)
         {
             return NotFound();
+        }
+        catch (ValidationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
         }
     }
 
@@ -161,14 +167,20 @@ public class ProjectsController : ControllerBase
     {
         if (!await HasRoleAsync(id, ProjectRole.Admin)) return Forbid();
 
+        var actorRole = (await _access.GetRoleAsync(this.GetUserId(), id))!.Value;
+
         try
         {
-            await _removeMember.Handle(id, memberId);
+            await _removeMember.Handle(id, memberId, actorRole);
             return NoContent();
         }
         catch (NotFoundException)
         {
             return NotFound();
+        }
+        catch (ValidationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
         }
     }
 }

@@ -383,7 +383,14 @@ public class UsersController : ControllerBase
         if (user == null) return NotFound();
 
         _db.Users.Remove(user);
-        await _db.SaveChangesAsync();
+        try
+        {
+            await _db.SaveChangesAsync();
+        }
+        catch (DbUpdateException)
+        {
+            return Conflict(new { message = "This user has projects, tasks or other content attached. Deactivate the account instead." });
+        }
         return NoContent();
     }
 

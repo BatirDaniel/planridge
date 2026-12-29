@@ -63,13 +63,13 @@ public class WikiController : ControllerBase
     public async Task<ActionResult<WikiPageDto>> Create(Guid projectId, CreateWikiPageDto dto)
     {
         if (!await CanEdit(projectId)) return Forbid();
-        if (string.IsNullOrWhiteSpace(dto.Title)) return BadRequest(new { message = "Titlul este obligatoriu." });
+        if (string.IsNullOrWhiteSpace(dto.Title)) return BadRequest(new { message = "Title is required." });
 
         if (dto.ParentId != null)
         {
             var parent = await _db.WikiPages.FirstOrDefaultAsync(w => w.Id == dto.ParentId && w.ProjectId == projectId);
             if (parent == null || parent.NodeType != WikiNodeType.Folder)
-                return BadRequest(new { message = "Folderul părinte nu a fost găsit." });
+                return BadRequest(new { message = "The parent folder was not found." });
         }
 
         var userId = this.GetUserId();
@@ -145,17 +145,17 @@ public class WikiController : ControllerBase
 
         if (dto.NewParentId != null)
         {
-            if (dto.NewParentId == id) return BadRequest(new { message = "Nu poți muta un element în el însuși." });
+            if (dto.NewParentId == id) return BadRequest(new { message = "An item cannot be moved into itself." });
 
             var target = await _db.WikiPages.FirstOrDefaultAsync(w => w.Id == dto.NewParentId && w.ProjectId == projectId);
             if (target == null || target.NodeType != WikiNodeType.Folder)
-                return BadRequest(new { message = "Folderul destinație nu a fost găsit." });
+                return BadRequest(new { message = "The destination folder was not found." });
 
             // Walk up from the target, reject if the moved node is one of its own ancestors-to-be.
             var cursor = target.ParentId;
             while (cursor != null)
             {
-                if (cursor == id) return BadRequest(new { message = "Nu poți muta un folder într-unul dintre subfolderele sale." });
+                if (cursor == id) return BadRequest(new { message = "A folder cannot be moved into one of its subfolders." });
                 cursor = await _db.WikiPages.Where(w => w.Id == cursor).Select(w => w.ParentId).FirstOrDefaultAsync();
             }
         }

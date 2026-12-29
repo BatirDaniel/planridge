@@ -1,3 +1,4 @@
+using Planridge.Application.Common;
 using Planridge.Application.Dtos;
 using Planridge.Infrastructure.Persistence;
 using Planridge.Infrastructure.Persistence.Entities;
@@ -9,13 +10,32 @@ namespace Planridge.Application.WorkPackages;
 /// returned to the frontend can't drift between operations.</summary>
 internal static class WorkPackageMapper
 {
-    /// <summary>Replaces a work package's assignee set wholesale (used by both create and update).</summary>
+    /// <summary>Replaces a work package's assignee set wholesale (used by both create and update).
+    /// Ids that are not members of the project are ignored.</summary>
     public static async Task SetAssigneesAsync(AppDbContext db, WorkPackage wp, List<Guid>? assigneeIds)
     {
         var existing = await db.WorkPackageAssignees.Where(a => a.WorkPackageId == wp.Id).ToListAsync();
         db.WorkPackageAssignees.RemoveRange(existing);
-        foreach (var userId in (assigneeIds ?? new List<Guid>()).Distinct())
+        var requested = (assigneeIds ?? new List<Guid>()).Distinct().ToList();
+        var memberIds = await db.ProjectMembers
+            .Where(m => m.ProjectId == wp.ProjectId && requested.Contains(m.UserId))
+            .Select(m => m.UserId).ToListAsync();
+        foreach (var userId in memberIds)
             db.WorkPackageAssignees.Add(new WorkPackageAssignee { WorkPackageId = wp.Id, UserId = userId });
+    }
+
+    /// <exception cref="ValidationException">The parent is in another project, or the link would create a cycle.</exception>
+    public static async Task EnsureValidParentAsync(AppDbContext db, Guid projectId, Guid? workPackageId, Guid? parentId)
+    {
+        var cursor = parentId;
+        while (cursor != null)
+        {
+            if (cursor == workPackageId) throw new ValidationException("A task cannot be its own parent.");
+            var parent = await db.WorkPackages.Where(w => w.Id == cursor && w.ProjectId == projectId)
+                .Select(w => new { w.ParentId }).FirstOrDefaultAsync()
+                ?? throw new ValidationException("The parent task was not found in this project.");
+            cursor = parent.ParentId;
+        }
     }
 
     public static List<Guid> ParseMentions(string? raw) =>

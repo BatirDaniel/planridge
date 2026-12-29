@@ -129,16 +129,18 @@ function DetailBody({
   const updateMutation = useMutation({
     mutationFn: (patch: Partial<Parameters<typeof workPackagesApi.update>[2]>) =>
       workPackagesApi.update(projectId, workPackage.id, {
-        subject: patch.subject ?? workPackage.subject,
-        description: patch.description ?? workPackage.description ?? '',
-        type: patch.type ?? workPackage.type,
-        status: patch.status ?? workPackage.status,
-        priority: patch.priority ?? workPackage.priority,
-        assigneeIds: 'assigneeIds' in patch ? patch.assigneeIds : workPackage.assignees.map((a) => a.id),
-        startDate: patch.startDate ?? workPackage.startDate,
-        dueDate: patch.dueDate ?? workPackage.dueDate,
-        estimatedHours: patch.estimatedHours ?? workPackage.estimatedHours,
-        percentDone: patch.percentDone ?? workPackage.percentDone,
+        subject: workPackage.subject,
+        description: workPackage.description ?? '',
+        type: workPackage.type,
+        status: workPackage.status,
+        priority: workPackage.priority,
+        parentId: workPackage.parentId,
+        assigneeIds: workPackage.assignees.map((a) => a.id),
+        startDate: workPackage.startDate,
+        dueDate: workPackage.dueDate,
+        estimatedHours: workPackage.estimatedHours,
+        percentDone: workPackage.percentDone,
+        ...patch,
       }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['work-packages', projectId] });

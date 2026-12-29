@@ -39,7 +39,7 @@ public class UpdateWorkPackageStatus
             var actor = await _db.Users.FindAsync(actorId);
             await _notifications.NotifyManyAsync(
                 wp.Assignees.Select(a => a.UserId), actorId, "taskStatusChanged",
-                $"{actor?.FullName} a schimbat starea sarcinii",
+                $"{actor?.FullName} changed the status of a task",
                 $"{wp.Subject}: {previousStatus} → {wp.Status}", projectId, wp.Id);
         }
 

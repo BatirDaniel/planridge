@@ -17,11 +17,18 @@ public class DeleteProject
         var project = await _db.Projects.FirstOrDefaultAsync(p => p.Id == projectId)
             ?? throw new NotFoundException();
 
-        // CalendarEvent -> Project is Cascade, but CalendarEvent -> WorkPackage is Restrict, so remove
-        // events explicitly first to avoid a dangling-reference conflict while the project cascades.
+        // These rows reference the project, or each other, through Restrict FKs. Clear them before the
+        // project's own cascade runs, all in one transaction so a failure leaves nothing half-deleted.
+        await using var transaction = await _db.Database.BeginTransactionAsync();
+        await _db.Notifications.Where(n => n.ProjectId == projectId).ExecuteDeleteAsync();
         await _db.CalendarEvents.Where(e => e.ProjectId == projectId).ExecuteDeleteAsync();
+        await _db.WorkPackages.Where(w => w.ProjectId == projectId && w.ParentId != null)
+            .ExecuteUpdateAsync(s => s.SetProperty(w => w.ParentId, (Guid?)null));
+        await _db.WikiPages.Where(w => w.ProjectId == projectId && w.ParentId != null)
+            .ExecuteUpdateAsync(s => s.SetProperty(w => w.ParentId, (Guid?)null));
 
         _db.Projects.Remove(project);
         await _db.SaveChangesAsync();
+        await transaction.CommitAsync();
     }
 }

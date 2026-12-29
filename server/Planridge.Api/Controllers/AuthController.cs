@@ -3,8 +3,10 @@ using Planridge.Infrastructure.Persistence;
 using Planridge.Application.Dtos;
 using Planridge.Infrastructure.Persistence.Entities;
 using Planridge.Infrastructure.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace Planridge.Api.Controllers;
 
@@ -51,6 +53,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("register")]
+    [EnableRateLimiting("auth")]
     public async Task<ActionResult<AuthResponseDto>> Register(RegisterDto dto, [FromQuery] string? lang)
     {
         if (string.IsNullOrWhiteSpace(dto.Email) || string.IsNullOrWhiteSpace(dto.Password) || string.IsNullOrWhiteSpace(dto.FullName))
@@ -84,7 +87,19 @@ public class AuthController : ControllerBase
         return Ok(new AuthResponseDto(token, ToDto(user)));
     }
 
+    /// <summary>Revokes the current session, so its token stops working immediately.</summary>
+    [HttpPost("logout")]
+    [Authorize]
+    public async Task<IActionResult> Logout()
+    {
+        var session = await _db.UserSessions.FindAsync(this.GetSessionId());
+        if (session != null) session.IsRevoked = true;
+        await _db.SaveChangesAsync();
+        return NoContent();
+    }
+
     [HttpPost("login")]
+    [EnableRateLimiting("auth")]
     public async Task<ActionResult<AuthResponseDto>> Login(LoginDto dto)
     {
         var user = await _userManager.FindByEmailAsync(dto.Email);

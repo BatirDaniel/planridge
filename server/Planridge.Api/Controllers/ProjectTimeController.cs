@@ -43,7 +43,7 @@ public class ProjectTimeController : ControllerBase
     [HttpPut("{id:guid}")]
     public async Task<ActionResult<TimeEntryDto>> Update(Guid projectId, Guid id, UpdateTimeEntryDto dto)
     {
-        if (dto.Hours <= 0) return BadRequest(new { message = "Numărul de ore trebuie să fie pozitiv." });
+        if (dto.Hours <= 0) return BadRequest(new { message = "Hours must be greater than zero." });
 
         var userId = this.GetUserId();
         var entry = await _db.TimeEntries

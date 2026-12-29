@@ -82,6 +82,7 @@ export function MembersPage() {
     mutationFn: ({ memberId, role }: { memberId: string; role: ProjectRole }) =>
       projectsApi.updateMemberRole(projectId!, memberId, role),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['members', projectId] }),
+    onError: (err: any) => toast.error(err.response?.data?.message ?? t('workPackage.updateFailed')),
   });
 
   const removeMutation = useMutation({
@@ -90,6 +91,7 @@ export function MembersPage() {
       queryClient.invalidateQueries({ queryKey: ['members', projectId] });
       queryClient.invalidateQueries({ queryKey: ['projects'] });
     },
+    onError: (err: any) => toast.error(err.response?.data?.message ?? t('workPackage.updateFailed')),
   });
 
   function onSubmit(e: FormEvent) {

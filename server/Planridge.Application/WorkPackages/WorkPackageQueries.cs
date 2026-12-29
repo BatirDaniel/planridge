@@ -34,17 +34,17 @@ public class WorkPackageQueries
         return w == null ? null : WorkPackageMapper.ToDto(w);
     }
 
-    public async Task<List<CommentDto>> GetComments(Guid id)
+    public async Task<List<CommentDto>> GetComments(Guid projectId, Guid id)
     {
-        var comments = await _db.Comments.Where(c => c.WorkPackageId == id)
+        var comments = await _db.Comments.Where(c => c.WorkPackageId == id && c.WorkPackage!.ProjectId == projectId)
             .Include(c => c.Author).OrderBy(c => c.CreatedAt)
             .ToListAsync();
         return comments.Select(WorkPackageMapper.ToCommentDto).ToList();
     }
 
-    public async Task<List<TimeEntryDto>> GetTimeEntries(Guid id)
+    public async Task<List<TimeEntryDto>> GetTimeEntries(Guid projectId, Guid id)
     {
-        return await _db.TimeEntries.Where(t => t.WorkPackageId == id)
+        return await _db.TimeEntries.Where(t => t.WorkPackageId == id && t.WorkPackage!.ProjectId == projectId)
             .Include(t => t.User).Include(t => t.WorkPackage)
             .OrderByDescending(t => t.SpentOn)
             .Select(t => new TimeEntryDto(t.Id, t.WorkPackageId, t.WorkPackage!.Subject, t.UserId, t.User!.FullName, t.Hours, t.SpentOn, t.Comment, t.CreatedAt))
